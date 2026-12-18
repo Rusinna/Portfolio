@@ -14,28 +14,34 @@ import V125 from '../pictures/0001-0125.mp4';
 import V250 from '../pictures/0001-0250.mp4';
 import V060 from '../pictures/0001-0060.mp4';
 import V240 from '../pictures/0001-0240.mp4';
+import { useLang, pick } from '../i18n';
+import ProjectInfo from './ProjectInfo';
+
+// Skyrių pavadinimai abiem kalbomis
+const LEVEL = n => ({ lt: `${n} LYGIS`, en: `LEVEL ${n}` });
+const OBJECTS_3D = { lt: '3D OBJEKTAI', en: '3D OBJECTS' };
 
 const GALLERY_DATA = {
   p1: {
     sections: [
-      { title: '1 LYGIS', photos: [P2d1], type: 'image' },
-      { title: '2 LYGIS', photos: [P2d], type: 'image' },
+      { title: LEVEL(1), photos: [P2d1], type: 'image' },
+      { title: LEVEL(2), photos: [P2d], type: 'image' },
     ]
   },
   p3: {
     sections: [
-      { title: '1 LYGIS', photos: [P3d1], type: 'image' },
-      { title: '2 LYGIS', photos: [P3d], type: 'image' },
+      { title: LEVEL(1), photos: [P3d1], type: 'image' },
+      { title: LEVEL(2), photos: [P3d], type: 'image' },
     ]
   },
 
 
   p2: {
     sections: [
-      { title: '3D OBJEKTAI', photos: [V125, V250, V060, V240], type: 'grid-video' },
-      { title: '1 LYGIS', photos: [Keeper1], type: 'image' },
-      { title: '2 LYGIS', photos: [Keeper2], type: 'image' },
-      { title: '3 LYGIS', photos: [Keeper3], type: 'image' },
+      { title: OBJECTS_3D, photos: [V125, V250, V060, V240], type: 'grid-video' },
+      { title: LEVEL(1), photos: [Keeper1], type: 'image' },
+      { title: LEVEL(2), photos: [Keeper2], type: 'image' },
+      { title: LEVEL(3), photos: [Keeper3], type: 'image' },
     ]
   },
 };
@@ -138,6 +144,7 @@ function MediaSlot({ src, onUpload, animDelay, type = 'image', style = {}, paral
 
 /* One horizontal panel — Desktop */
 function Panel({ section, si, total, isMobile, onUpload }) {
+  const { lang } = useLang();
   const isGrid = section.type === 'grid-video';
   const mediaRef = useRef(null);
   const lineRef = useRef(null);
@@ -167,46 +174,31 @@ function Panel({ section, si, total, isMobile, onUpload }) {
         width: '100vw',
         height: '100vh',
         display: 'flex',
-        alignItems: 'center',
+        flexDirection: 'column',
+        justifyContent: 'center',
+        paddingTop: 'var(--gal-top)',
+        paddingBottom: 40,
         boxSizing: 'border-box',
         borderLeft: 'none',
         position: 'relative',
         zIndex: 2,
       }}
     >
-      {/* Slide Counter — desktop: absolute; tablet: static (via CSS) */}
-      <div className="gal-slide-counter" style={{
-        position: 'absolute',
-        top: 40,
-        right: 64,
-        fontFamily: 'var(--ff-mono)',
-        fontSize: 18,
-        color: 'rgba(255,255,255,0.3)',
-        letterSpacing: '0.1em',
-        zIndex: 5,
-      }}>
-        <span style={{ color: '#fff' }}>{(si + 1).toString().padStart(2, '0')}</span>
-        <span style={{ margin: '0 8px' }}>/</span>
-        <span>{total.toString().padStart(2, '0')}</span>
-      </div>
-
       {/* Inner row wrapper — tablet makes this column-child */}
       <div className="gal-panel-inner-tablet" style={{
         display: 'flex',
         flexDirection: 'row',
         alignItems: 'center',
         width: '100%',
-        height: '100%',
       }}>
 
         {/* LEFT: red line + title */}
         <div className="gal-panel-title-col" style={{
           width: '28%',
           flexShrink: 0,
-          height: '100%',
           display: 'flex',
           alignItems: 'center',
-          padding: '0 40px 0 64px',
+          padding: '0 40px 0 var(--gal-x)',
           gap: 22,
           boxSizing: 'border-box',
         }}>
@@ -226,27 +218,53 @@ function Panel({ section, si, total, isMobile, onUpload }) {
             letterSpacing: '0.05em',
             lineHeight: 1.1,
           }}>
-            {section.title}
+            {pick(section.title, lang)}
           </h3>
+
+          {/* Slide Counter. Kompiuteryje – absolute (skaičiuojama nuo skydelio):
+              viršuje dešinėje, dešinysis kraštas = nuotraukos dešinysis kraštas;
+              slenkant gali praeiti po „atgal“ rodykle – rodyklė lieka viršuje
+              (z-index 500) ir visada paspaudžiama. Planšetėje (CSS) – toje
+              pačioje eilutėje kaip lygio pavadinimas, dešinėje */}
+          <div className="gal-slide-counter" style={{
+            position: 'absolute',
+            top: 40,
+            right: 'var(--gal-x)',
+            fontFamily: 'var(--ff-mono)',
+            fontSize: 18,
+            color: 'rgba(255,255,255,0.3)',
+            letterSpacing: '0.1em',
+            whiteSpace: 'nowrap',
+            zIndex: 5,
+          }}>
+            <span style={{ color: '#fff' }}>{(si + 1).toString().padStart(2, '0')}</span>
+            <span style={{ margin: '0 8px' }}>/</span>
+            <span>{total.toString().padStart(2, '0')}</span>
+          </div>
         </div>
 
         {/* RIGHT: media */}
         <div className="gal-panel-media" style={{
           flex: 1,
-          height: '100%',
           display: 'flex',
           alignItems: 'center',
-          justifyContent: 'center',
-          padding: '24px 56px 24px 0',
+          justifyContent: 'flex-end',
+          padding: '0 var(--gal-x) 0 0',
           boxSizing: 'border-box',
         }}>
+          {/* Nuotraukos dydis pagal laisvą ekrano aukštį – didesniame ekrane
+              nuotrauka didėja, todėl nelieka didelių tuščių tarpų aplink ją */}
           {isGrid ? (
+            // Vaizdo įrašai 16:9, tarpai 16px (stulpeliai) ir 9px (eilutės) –
+            // tada 2×2 tinklelio aukštis lygiai toks pat kaip vienos 16:9
+            // nuotraukos tokio pat pločio: viršus ir apačia sutampa
             <div ref={mediaRef} style={{
               display: 'grid',
               gridTemplateColumns: 'repeat(2, 1fr)',
-              gap: 12,
+              columnGap: 16,
+              rowGap: 9,
               width: '100%',
-              maxWidth: 920,
+              maxWidth: 'calc((100vh - var(--gal-top) - 40px) * 16 / 9)',
             }}>
               {section.photos.map((src, pi) => (
                 <MediaSlot
@@ -255,12 +273,12 @@ function Panel({ section, si, total, isMobile, onUpload }) {
                   animDelay={0.08 + pi * 0.07}
                   type="video"
                   parallax={false}
-                  style={{ aspectRatio: '16/10', width: '100%' }}
+                  style={{ aspectRatio: '16/9', width: '100%' }}
                 />
               ))}
             </div>
           ) : (
-            <div ref={mediaRef} style={{ width: '100%', maxWidth: 1000 }}>
+            <div ref={mediaRef} style={{ width: '100%', maxWidth: 'calc((100vh - var(--gal-top) - 40px) * 16 / 9)' }}>
               <MediaSlot
                 src={section.photos[0]}
                 onUpload={() => onUpload(`${si}_0`)}
@@ -279,8 +297,11 @@ function Panel({ section, si, total, isMobile, onUpload }) {
 }
 
 /* One mobile horizontal panel — compact, vertical stack */
-function MobilePanel({ section, si }) {
+function MobilePanel({ section, si, total, onNav }) {
+  const { lang, t } = useLang();
   const isGrid = section.type === 'grid-video';
+  const isLast = si === total - 1;
+  const pad = n => n.toString().padStart(2, '0');
 
   return (
     <div
@@ -294,30 +315,52 @@ function MobilePanel({ section, si }) {
         alignItems: 'center',
         justifyContent: 'flex-start',
         boxSizing: 'border-box',
-        padding: '20px 20px 12px',
+        padding: '20px 20px 8px',
         scrollSnapAlign: 'start',
         overflow: 'hidden',
       }}
     >
-      {/* Level title */}
-      <h3 style={{
-        fontFamily: 'var(--ff-mono)',
-        fontSize: '1.8em',
-        color: '#fff',
-        margin: '4px 0 0 0',
-        letterSpacing: '0.05em',
-        lineHeight: 1.1,
-        alignSelf: 'flex-start',
+      {/* Lygio pavadinimas kairėje, lygio numeris dešinėje toje pačioje
+          eilutėje; po jais – tarpas iki nuotraukos */}
+      <div style={{
+        width: '100%',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        gap: 12,
+        margin: '4px 0 14px 0',
         flexShrink: 0,
         zIndex: 10,
       }}>
-        {section.title}
-      </h3>
+        <h3 style={{
+          fontFamily: 'var(--ff-mono)',
+          fontSize: '1.8em',
+          color: '#fff',
+          margin: 0,
+          letterSpacing: '0.05em',
+          lineHeight: 1.1,
+        }}>
+          {pick(section.title, lang)}
+        </h3>
 
-      {/* Media — centered */}
+        <div style={{
+          fontFamily: 'var(--ff-mono)',
+          fontSize: 15,
+          color: 'rgba(255,255,255,0.3)',
+          letterSpacing: '0.1em',
+          whiteSpace: 'nowrap',
+          flexShrink: 0,
+        }}>
+          <span style={{ color: '#fff' }}>{pad(si + 1)}</span>
+          <span style={{ margin: '0 6px' }}>/</span>
+          <span>{pad(total)}</span>
+        </div>
+      </div>
+
+      {/* Media — iškart po pavadinimu */}
       <div style={{
         width: '100%',
-        flex: 1,
+        flex: 'none',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -337,7 +380,7 @@ function MobilePanel({ section, si }) {
                 animDelay={0.08 + pi * 0.07}
                 type="video"
                 parallax={false}
-                style={{ aspectRatio: '16/10', width: '100%' }}
+                style={{ aspectRatio: '16/9', width: '100%' }}
               />
             ))}
           </div>
@@ -353,26 +396,41 @@ function MobilePanel({ section, si }) {
           </div>
         )}
       </div>
+
+      {/* Rodyklės „braukite į šoną“ – po nuotrauka, per centrą; paspaudus
+          pereinama į kitą lygį (paskutiniame – atgal į ankstesnį) */}
+      {total > 1 && (
+        <button
+          type="button"
+          onClick={() => onNav(isLast ? -1 : 1)}
+          aria-label={isLast ? t.prevLevel : t.nextLevel}
+          style={{
+            background: 'none',
+            border: 'none',
+            padding: '8px 12px',
+            marginTop: 8,
+            cursor: 'pointer',
+            display: 'flex',
+            flexShrink: 0,
+            opacity: 0.85,
+          }}
+        >
+          <HintArrows dir={isLast ? -1 : 1} />
+        </button>
+      )}
     </div>
   );
 }
 
 
 
-/* Scroll hint arrows */
-function ScrollHint({ visible }) {
+/* Trys animuotos rodyklės „braukite į šoną“ (dir: 1 – į dešinę, -1 – į kairę) */
+function HintArrows({ dir = 1 }) {
   return (
-    <div style={{
-      position: 'fixed',
-      bottom: 28,
-      left: '50%',
-      transform: 'translateX(-50%)',
-      display: 'flex',
+    <span style={{
+      display: 'inline-flex',
       gap: 4,
-      opacity: visible ? 0.7 : 0,
-      transition: 'opacity 0.5s',
-      pointerEvents: 'none',
-      zIndex: 310,
+      transform: dir < 0 ? 'scaleX(-1)' : 'none',
     }}>
       {[0, 1, 2].map(i => (
         <svg key={i} width="20" height="14" viewBox="0 0 20 14" fill="none"
@@ -391,6 +449,25 @@ function ScrollHint({ visible }) {
           50%       { transform: translateX(5px); opacity: 1; }
         }
       `}</style>
+    </span>
+  );
+}
+
+/* Scroll hint arrows (kompiuteris / planšetė) */
+function ScrollHint({ visible }) {
+  return (
+    <div style={{
+      position: 'fixed',
+      bottom: 28,
+      left: '50%',
+      transform: 'translateX(-50%)',
+      display: 'flex',
+      opacity: visible ? 0.7 : 0,
+      transition: 'opacity 0.5s',
+      pointerEvents: 'none',
+      zIndex: 310,
+    }}>
+      <HintArrows />
     </div>
   );
 }
@@ -398,6 +475,7 @@ function ScrollHint({ visible }) {
 /* ── MAIN COMPONENT ──────────────────────────────────────────────────────── */
 
 export default function GalleryPage({ project, onBack, isMobile }) {
+  const { t } = useLang();
   const [visible, setVisible] = useState(false);
   const [showHint, setShowHint] = useState(false);
 
@@ -405,6 +483,7 @@ export default function GalleryPage({ project, onBack, isMobile }) {
   const heroRef = useRef(null);   // hero + stats block
   const stripRef = useRef(null);   // horizontal panels — translated horizontally
   const progressRef = useRef(null);   // progress bar fill
+  const pageRef = useRef(null);       // mobile: vertically scrolling page
   const stateRef = useRef({       // mutable scroll state (no re-render needed)
     targetY: 0,
     currentY: 0,
@@ -430,10 +509,50 @@ export default function GalleryPage({ project, onBack, isMobile }) {
     document.body.style.overflow = 'hidden';
     document.documentElement.style.overflow = 'hidden';
 
-    const heroH = hero.offsetHeight;
-    const panelW = window.innerWidth;
-    const maxHoriz = (panelCount - 1) * panelW; // max translateX for strip
-    const maxY = heroH + maxHoriz;           // total fake scroll distance
+    // vShift – kiek viršutinė dalis (piešinys + pavadinimas + informacija)
+    // nuslenka aukštyn prieš pradedant versti nuotraukas į šoną.
+    // Plačiame ekrane – visas jos aukštis, o skydelio turinys centruojamas.
+    // Stačiame ekrane (planšetė, aukštas monitorius) nuotrauka negali didėti
+    // (ribojama pločio), todėl visą ekraną užimantis skydelis paliktų didelius
+    // tuščius tarpus viršuje ir apačioje. Tada (klasė gal-fit) viršutinė dalis
+    // sumažinama tiek, kad viskas tilptų viename ekrane: viršutinis piešinys,
+    // pavadinimas, informacija, nuotraukos iškart po jais ir apatinis
+    // piešinys. Vertikalaus slinkimo nebelieka – iškart verčiamos nuotraukos.
+    let vShift, maxHoriz, maxY;
+    const measure = () => {
+      const vh = window.innerHeight;
+      // Natūralūs matmenys – be gal-fit
+      wrap.classList.remove('gal-fit');
+      const heroH = hero.offsetHeight;
+      const title = hero.querySelector('h1');
+      const heroContentH = title
+        ? hero.getBoundingClientRect().bottom - title.getBoundingClientRect().top
+        : heroH;
+      const contentH = Math.max(0, ...[...strip.querySelectorAll('.gal-panel-inner-tablet')]
+        .map(el => el.offsetHeight));
+      const fitTop = parseFloat(getComputedStyle(wrap).getPropertyValue('--gal-fit-top')) || 88;
+      const fitBottom = 40;
+      // Kiek vietos lieka viršutinei daliai virš nuotraukų
+      const room = Math.floor(vh - (fitTop + contentH + fitBottom));
+      // 72px – vieta „atgal“ rodyklei virš pavadinimo
+      const fit = room >= heroContentH + 72;
+      if (fit) {
+        wrap.style.setProperty('--gal-hero-fit', `${room}px`);
+        wrap.classList.add('gal-fit');
+      }
+      vShift = fit ? 0 : heroH;
+      maxHoriz = (panelCount - 1) * window.innerWidth; // max translateX for strip
+      maxY = vShift + maxHoriz;                        // total fake scroll distance
+    };
+    measure();
+    // Šriftams įsikėlus aukščiai gali pasikeisti – perskaičiuojame
+    document.fonts?.ready.then(() => { if (wrapRef.current) onResize(); });
+    // Pakeitus lango dydį (ar pasukus planšetę) – perskaičiuojame atstumus
+    const onResize = () => {
+      const p = maxY ? s.targetY / maxY : 0;
+      measure();
+      s.targetY = s.currentY = p * maxY;
+    };
 
     const s = stateRef.current;
     s.targetY = 0;
@@ -450,14 +569,14 @@ export default function GalleryPage({ project, onBack, isMobile }) {
         progressRef.current.style.transform = `scaleX(${progress})`;
       }
 
-      if (s.currentY < heroH) {
+      if (s.currentY < vShift) {
         // ── Vertical phase: move scroller UP
         wrap.style.transform = `translate3d(0, ${-s.currentY}px, 0)`;
         strip.style.transform = 'translate3d(0, 0, 0)';
       } else {
-        // ── Horizontal phase: lock scroller at hero height, move strip sideways
-        wrap.style.transform = `translate3d(0, ${-heroH}px, 0)`;
-        const hx = clamp(s.currentY - heroH, 0, maxHoriz);
+        // ── Horizontal phase: lock scroller at vShift, move strip sideways
+        wrap.style.transform = `translate3d(0, ${-vShift}px, 0)`;
+        const hx = clamp(s.currentY - vShift, 0, maxHoriz);
         strip.style.transform = `translate3d(${-hx}px, 0, 0)`;
 
         // Pass horizontal offset to panels for parallax
@@ -478,12 +597,55 @@ export default function GalleryPage({ project, onBack, isMobile }) {
     };
 
 
+    // Liečiami ekranai (planšetės, liečiami nešiojamieji) – braukimas pirštu
+    let lastTouch = null;
+    const onTouchStart = (e) => {
+      const t = e.touches[0];
+      lastTouch = { x: t.clientX, y: t.clientY };
+    };
+    const onTouchMove = (e) => {
+      if (!lastTouch) return;
+      e.preventDefault();
+      const t = e.touches[0];
+      const dx = lastTouch.x - t.clientX;
+      const dy = lastTouch.y - t.clientY;
+      lastTouch = { x: t.clientX, y: t.clientY };
+      const delta = Math.abs(dx) > Math.abs(dy) ? dx : dy;
+      s.targetY = clamp(s.targetY + delta * 1.6, 0, maxY);
+    };
+    const onTouchEnd = () => { lastTouch = null; };
+
+    // Klaviatūra – rodyklės, PageUp/PageDown, tarpas, Home/End, Escape
+    const onKey = (e) => {
+      const step = window.innerHeight * 0.9;
+      const map = {
+        ArrowDown: 120, ArrowRight: 120, ArrowUp: -120, ArrowLeft: -120,
+        PageDown: step, PageUp: -step, ' ': e.shiftKey ? -step : step,
+      };
+      if (e.key === 'Escape') { onBack(); return; }
+      if (e.key === 'Home') { s.targetY = 0; e.preventDefault(); return; }
+      if (e.key === 'End') { s.targetY = maxY; e.preventDefault(); return; }
+      if (map[e.key] == null) return;
+      e.preventDefault();
+      s.targetY = clamp(s.targetY + map[e.key], 0, maxY);
+    };
+
     s.raf = requestAnimationFrame(tick);
     window.addEventListener('wheel', onWheel, { passive: false });
+    window.addEventListener('touchstart', onTouchStart, { passive: true });
+    window.addEventListener('touchmove', onTouchMove, { passive: false });
+    window.addEventListener('touchend', onTouchEnd, { passive: true });
+    window.addEventListener('keydown', onKey);
+    window.addEventListener('resize', onResize);
 
     return () => {
+      window.removeEventListener('resize', onResize);
       cancelAnimationFrame(s.raf);
       window.removeEventListener('wheel', onWheel);
+      window.removeEventListener('touchstart', onTouchStart);
+      window.removeEventListener('touchmove', onTouchMove);
+      window.removeEventListener('touchend', onTouchEnd);
+      window.removeEventListener('keydown', onKey);
       document.body.style.overflow = '';
       document.documentElement.style.overflow = '';
       if (wrap) wrap.style.transform = '';
@@ -518,7 +680,30 @@ export default function GalleryPage({ project, onBack, isMobile }) {
     // Initialize progress bar
     onScroll();
 
-    return () => strip.removeEventListener('scroll', onScroll);
+    // Pelės ratukas / jutiklinis kilimėlis siaurame lange: pirmiausia
+    // slenka puslapis žemyn, o kai nuotraukos jau matomos – ratukas verčia
+    // nuotraukas į šoną (telefone nuotraukos verčiamos braukiant į šoną)
+    const page = pageRef.current;
+    let lockUntil = 0;
+    const onWheel = (e) => {
+      if (Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return; // horizontalus – natūraliai
+      const atBottom = page.scrollTop + page.clientHeight >= page.scrollHeight - 2;
+      const maxScroll = strip.scrollWidth - strip.clientWidth;
+      const dir = e.deltaY > 0 ? 1 : -1;
+      const canMove = dir > 0 ? strip.scrollLeft < maxScroll - 2 : strip.scrollLeft > 2;
+      if (!atBottom || !canMove) return; // leidžiame slinkti puslapiui
+      e.preventDefault();
+      const now = Date.now();
+      if (now < lockUntil) return;
+      lockUntil = now + 450;
+      strip.scrollBy({ left: dir * strip.clientWidth, behavior: 'smooth' });
+    };
+    page?.addEventListener('wheel', onWheel, { passive: false });
+
+    return () => {
+      strip.removeEventListener('scroll', onScroll);
+      page?.removeEventListener('wheel', onWheel);
+    };
   }, [visible, isMobile]);
 
 
@@ -527,6 +712,7 @@ export default function GalleryPage({ project, onBack, isMobile }) {
     return (
       <>
         <div
+          ref={pageRef}
           className={`gal-page ${visible ? 'gal-page--vis' : ''}`}
           style={{
             position: 'fixed',
@@ -554,7 +740,10 @@ export default function GalleryPage({ project, onBack, isMobile }) {
                 alt=""
                 style={{
                   display: 'block',
-                  width: '100%',
+                  // Kairėje 20px tarpas – lygiai su pavadinimu ir kitais
+                  // elementais, kad piešinys neprisiliestų prie ekrano krašto
+                  marginLeft: 20,
+                  width: 'calc(100% - 20px)',
                   height: 'auto',
                   maxHeight: '60vh',
                   objectFit: 'contain',
@@ -568,7 +757,7 @@ export default function GalleryPage({ project, onBack, isMobile }) {
                 onClick={onBack}
                 style={{ position: 'absolute', top: 16, left: 16, zIndex: 20 }}
               >
-                <img src={ArrowSvg} alt="Atgal" style={{ width: 40, height: 40, transform: 'scaleX(-1)' }} />
+                <img src={ArrowSvg} alt={t.back} style={{ width: 36, height: 36, transform: 'scaleX(-1)' }} />
               </button>
               {/* Red top line */}
               <div style={{
@@ -576,8 +765,8 @@ export default function GalleryPage({ project, onBack, isMobile }) {
                 top: 64,
                 left: 0,
                 right: 0,
-                height: 1,
-                background: 'rgba(216,72,32,0.7)',
+                height: 0,
+                borderTop: 'var(--red-line)',
                 zIndex: 10,
               }} />
             </div>
@@ -594,28 +783,16 @@ export default function GalleryPage({ project, onBack, isMobile }) {
                 fontSize: '2.55rem',
                 fontWeight: 100,
                 color: '#fff',
-                margin: '0 0 8px 0',
+                margin: '0 0 12px 0',
                 letterSpacing: '0.04em',
                 textTransform: 'uppercase',
               }}>
-                NUOTRAUKŲ GALERIJA
+                {t.gallery}
               </h1>
-              <div style={{ height: 1, background: 'rgba(216,72,32,0.6)', marginBottom: 8 }} />
-              <div className="project-info-grid" style={{ margin: '6px 0' }}>
-                <div className="project-info-item">
-                  <span className="project-info-label">Žanras</span>
-                  <span className="project-info-val">{project.genre}</span>
-                </div>
-                <div className="project-info-item">
-                  <span className="project-info-label">Metai</span>
-                  <span className="project-info-val">{project.year}</span>
-                </div>
-                <div className="project-info-item">
-                  <span className="project-info-label">Lygiai</span>
-                  <span className="project-info-val">{project.levels}</span>
-                </div>
-              </div>
-              <div style={{ height: 1, background: 'rgba(216,72,32,0.6)', marginTop: 8 }} />
+              <div className="gal-red-line" />
+              {/* Vienodi tarpai virš ir po informacija (tarp dviejų linijų) */}
+              <ProjectInfo project={project} style={{ margin: '14px 0', paddingBottom: 0 }} />
+              <div className="gal-red-line" />
             </div>
 
             {/* ── Horizontal scroll strip ── */}
@@ -633,7 +810,8 @@ export default function GalleryPage({ project, onBack, isMobile }) {
                 position: 'relative',
                 zIndex: 1,
                 minHeight: 280,
-                paddingBottom: 40,
+                // Mažas tarpas po rodyklėmis – kad puslapio apačioje neliktų tuščios vietos
+                paddingBottom: 6,
               }}
             >
               <style>{`.gal-mobile-strip-inner::-webkit-scrollbar { display: none; }`}</style>
@@ -642,28 +820,24 @@ export default function GalleryPage({ project, onBack, isMobile }) {
                   key={si}
                   section={section}
                   si={si}
+                  total={panelCount}
+                  onNav={(dir) => stripRef.current?.scrollBy({
+                    left: dir * stripRef.current.clientWidth,
+                    behavior: 'smooth',
+                  })}
                 />
               ))}
             </div>
 
-            {/* ── Plasma3.2: bottom left corner decoration ── */}
+            {/* ── Plasma3.2: apačioje kairėje už nuotraukų – toks pat piešinys
+                kaip kompiuterio galerijoje ir telefono projekto puslapyje ── */}
             <div style={{ marginTop: 'auto', position: 'relative', width: '100%', height: 0, zIndex: 0 }}>
               <img
                 src={PlasmaCorner}
                 alt=""
-                style={{
-                  position: 'absolute',
-                  bottom: 0,
-                  left: 0,
-                  width: '100vw',
-                  maxWidth: 300,
-                  pointerEvents: 'none',
-                  opacity: 1,
-                }}
+                className="project-plasma-bottom"
               />
             </div>
-
-            <ScrollHint visible={showHint} />
 
             <div style={{
               position: 'fixed',
@@ -702,24 +876,9 @@ export default function GalleryPage({ project, onBack, isMobile }) {
         overflow: 'hidden',
         background: 'linear-gradient(to bottom, #260801 80%, #59220E 100%)',
       }}>
-        {/* Plasma bg */}
-        <img
-          src={PlasmaBg}
-          alt=""
-          style={{
-            position: 'absolute',
-            top: 0, right: 0,
-            width: '60%', height: '100%',
-            objectFit: 'contain',
-            objectPosition: 'right top',
-            pointerEvents: 'none',
-            zIndex: 0,
-          }}
-        />
-
         {/* Back button — fixed, always top-left regardless of scroll */}
         <button className="gal-back-v gal-back-fixed" onClick={onBack}>
-          <img src={ArrowSvg} alt="Atgal" style={{ width: 48, height: 48, transform: 'scaleX(-1)' }} />
+          <img src={ArrowSvg} alt={t.back} style={{ width: 36, height: 36, transform: 'scaleX(-1)' }} />
         </button>
 
         {/* SCROLLER WRAPPER — only translates its content */}
@@ -732,54 +891,77 @@ export default function GalleryPage({ project, onBack, isMobile }) {
         >
           {/* ── HERO + STATS ── */}
           <div ref={heroRef} className="gal-hero-wrap-tablet" style={{ position: 'relative', zIndex: 10 }}>
+            {/* Plasma3.1 – viršuje dešinėje (kaip makete); priklauso viršutinei
+                daliai, todėl kartu su ja nuslenka aukštyn ir atlaisvina vietą
+                apatiniam piešiniui prie nuotraukų */}
+            <img
+              src={PlasmaBg}
+              alt=""
+              className="gal-plasma-top"
+              style={{
+                position: 'absolute',
+                top: 0, right: 0,
+                width: '60%', height: '100%',
+                objectFit: 'contain',
+                objectPosition: 'right top',
+                pointerEvents: 'none',
+                zIndex: -1,
+              }}
+            />
             <div className="gal-hero-v">
               <h1 className="gal-hero-title-v" style={{ fontFamily: 'var(--ff-mono)', letterSpacing: '0.04em' }}>
-                NUOTRAUKŲ GALERIJA
+                {t.gallery}
               </h1>
             </div>
 
             <div className="gal-stats-lines-wrap">
               <div className="gal-red-line" />
-              <div className="project-info-grid" style={{ margin: '16px 0' }}>
-                <div className="project-info-item">
-                  <span className="project-info-label">Žanras</span>
-                  <span className="project-info-val">{project.genre}</span>
-                </div>
-                <div className="project-info-item">
-                  <span className="project-info-label">Metai</span>
-                  <span className="project-info-val">{project.year}</span>
-                </div>
-                <div className="project-info-item">
-                  <span className="project-info-label">Lygiai</span>
-                  <span className="project-info-val">{project.levels}</span>
-                </div>
-              </div>
+              <ProjectInfo project={project} style={{ margin: '20px 0', paddingBottom: 0 }} />
               <div className="gal-red-line" />
             </div>
           </div>
 
           {/* ── HORIZONTAL STRIP ── */}
-          <div
-            ref={stripRef}
-            style={{
-              display: 'flex',
-              width: `${panelCount * 100}vw`,
-              height: '100vh',
-              overflow: 'hidden',
-              willChange: 'transform',
-              position: 'relative',
-              zIndex: 1,
-            }}
-          >
-            {data.sections.map((section, si) => (
-              <Panel
-                key={si}
-                section={section}
-                si={si}
-                total={panelCount}
-                isMobile={false}
-              />
-            ))}
+          <div style={{ position: 'relative' }}>
+            {/* Plasma3.2 – apatiniame kairiajame kampe už nuotraukų (kaip makete);
+                nejuda į šoną kartu su nuotraukomis */}
+            <img
+              src={PlasmaCorner}
+              alt=""
+              aria-hidden="true"
+              className="gal-plasma-corner"
+              style={{
+                position: 'absolute',
+                left: 0,
+                bottom: 0,
+                width: 'min(60vw, 971px)',
+                height: 'auto',
+                pointerEvents: 'none',
+                zIndex: 0,
+              }}
+            />
+            <div
+              ref={stripRef}
+              style={{
+                display: 'flex',
+                width: `${panelCount * 100}vw`,
+                height: '100vh',
+                overflow: 'hidden',
+                willChange: 'transform',
+                position: 'relative',
+                zIndex: 1,
+              }}
+            >
+              {data.sections.map((section, si) => (
+                <Panel
+                  key={si}
+                  section={section}
+                  si={si}
+                  total={panelCount}
+                  isMobile={false}
+                />
+              ))}
+            </div>
           </div>
         </div>
       </div>

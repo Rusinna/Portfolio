@@ -3,6 +3,7 @@ import PlasmaCanvas from './PlasmaCanvas';
 import GameMonitor from './GameMonitor';
 import MarqueeStrip from './MarqueeStrip';
 import ProjectPage from './ProjectPage';
+import { useLang, LangSwitch, localizeProject } from '../i18n';
 import Profile from '../pictures/profile.png';
 import img2d from '../pictures/2d2.png';
 import imgKeeper from '../pictures/Keeper_plakatas.png';
@@ -31,12 +32,17 @@ import MobilePlasma2 from '../pictures/MobilePlasma1.2.svg';
 
 // ── DATA ──────────────────────────────────────────────────────────────────────
 
+// Nuorodų tekstai – i18n.js (t.nav.about ir t. t.)
 const NAV_LINKS = [
-  { href: '#about', label: 'Apie' },
-  { href: '#projects', label: 'Projektai' },
-  { href: '#contact', label: 'Kontaktai' },
+  { href: '#about', key: 'about' },
+  { href: '#projects', key: 'projects' },
+  { href: '#contact', key: 'contact' },
 ];
 
+// Lietuviški tekstai – pagrindiniai laukai, angliški – lauke `en`
+// (pakeičia lietuviškus, kai pasirinkta anglų kalba).
+// Pavadinimų paveikslėliai (titleSvg) – nupiešti logotipai, lieka tie patys;
+// jei bus angliška versija, ją galima nurodyti en.titleSvg
 const PROJECTS = [
   {
     id: 'p1', cat: '2d',
@@ -50,49 +56,90 @@ const PROJECTS = [
     year: '2023',
     genre: 'PLATFORMERIS',
     levels: '2',
+    team: 'SAVARANKIŠKAS',
+    role: 'PROGRAMAVIMAS, DIZAINAS',
+    tools: 'UNITY (C#), ADOBE ILLUSTRATOR', // vienodi abiem kalbomis
     gallery: [],
+    en: {
+      team: 'SOLO',
+      role: 'PROGRAMMING, DESIGN',
+      title: '2D Platformer',
+      desc: 'A two-level 2D platformer, developed independently.',
+      fullDesc: "I independently developed a two-level 2D platformer. I worked on the game concept, mechanics, level design and programming logic.\nFor the visuals I mostly used sprites from publicly available sources and created some of them myself.\nThis project gave me a deeper understanding of shaping the player experience, applying physics principles and balancing levels.",
+      genre: 'PLATFORMER',
+    },
   },
   {
     id: 'p3', cat: '3d',
     title: 'Tamsusis Labirintas',
     titleSvg: titleMaze,
     desc: "Dviejų lygių pirmojo asmens 3D žaidimas, vykstantis tamsioje, riboto matomumo labirinto aplinkoje.",
-    fullDesc: "„Tamsusis labirintas“ – 2 lygių pirmojo asmens 3D žaidimas, vykstantis tamsioje, riboto matomumo labirinto aplinkoje. Veikėjas turi pabėgti iš labirinto, kol yra sekamas pabaisos – šliaužiko.\nMano pagrindinis indėlis projekte apėmė 2 lygių žaidimo sukūrimą: programavimą ir tam tikrų vizualinių elementų kūrimą. Programavau pagrindines žaidimo sistemas: veikėjo judėjimą, labirinto logiką, susidūrimų sistemą bei žaidimo būsenų valdymą.\nDirbant komandoje integruoti Unity NavMesh komponentai, skirti šliaužiko navigacijai - veikėjo sekimui.",
+    fullDesc: "„Tamsusis labirintas“ – dviejų lygių pirmojo asmens 3D žaidimas, vykstantis tamsioje, riboto matomumo labirinto aplinkoje. Veikėjas turi pabėgti iš labirinto, kol jį seka pabaisa – šliaužikas.\nŽaidimą sukūriau savarankiškai. Suprogramavau pagrindines žaidimo sistemas: veikėjo judėjimą, labirinto logiką, susidūrimų sistemą ir žaidimo būsenų valdymą. Veikėjo ranką sumodeliavau pati, kitus 3D modelius naudojau iš Unity Asset Store.\nŠliaužiko navigacijai ir veikėjo sekimui integravau Unity NavMesh komponentus.",
     bgColor: '#131026',
     image: img3d,
     video: vidMaze,
     year: '2024',
     genre: 'GALVOSŪKIŲ',
     levels: '2',
+    team: 'SAVARANKIŠKAS',
+    role: 'PROGRAMAVIMAS, DIZAINAS',
+    tools: 'UNITY (C#), ADOBE ILLUSTRATOR',
     gallery: [],
+    en: {
+      team: 'SOLO',
+      role: 'PROGRAMMING, DESIGN',
+      title: 'Dark Labyrinth',
+      desc: 'A two-level first-person 3D game set in a dark labyrinth with limited visibility.',
+      fullDesc: "“Dark Labyrinth” is a two-level first-person 3D game set in a dark labyrinth with limited visibility. The player has to escape the labyrinth while being hunted by a monster – the Crawler.\nI developed the game independently. I programmed the core game systems: player movement, labyrinth logic, the collision system and game state management. I modeled the player’s hand myself; the other 3D models come from the Unity Asset Store.\nI integrated Unity NavMesh components so the Crawler can navigate the labyrinth and track down the player.",
+      genre: 'PUZZLE',
+    },
   },
   {
     id: 'p2', cat: '3d',
     title: 'Keeper',
     titleSvg: titleKeeper,
+    titleSmall: true, // mažesnis pavadinimo SVG projekto puslapyje
     desc: 'Trijų lygių 3D galvosūkių žaidimas 2035 m. požeminėje sėklų saugykloje.',
-    fullDesc: "„Keeper“ – trijų lygių 3D galvosūkių žaidimas, kurio veiksmas vyksta 2035 metais požeminėje kapsulėje. Žaidėjas valdo robotą Keep, kurio tikslas – sustabdyti dirbtinį intelektą Aurą ir išgelbėti vertingas augalų sėklas. Žaidimas turi naratyvą.\nKomandoje kūriau kai kuriuos 3D modelius bei programavau visą žaidimą.",
+    fullDesc: "„Keeper“ – trijų lygių 3D galvosūkių žaidimas, kurio veiksmas vyksta 2035 metais požeminėje kapsulėje. Žaidėjas valdo robotą Keep, kurio tikslas – sustabdyti dirbtinį intelektą Aurą ir išgelbėti vertingas augalų sėklas. Žaidimas turi naratyvą.\nKomandoje buvau atsakinga už programavimą – suprogramavau visą žaidimą. Taip pat sumodeliavau galerijoje rodomus 3D objektus, o kitus modelius kūrė komandos nariai.",
     bgColor: '#131026',
     image: imgKeeper,
     video: vidKeeper,
     year: '2025',
     genre: 'GALVOSŪKIŲ',
     levels: '3',
+    team: 'KOMANDINIS',
+    role: 'PROGRAMAVIMAS, 3D MODELIAVIMAS',
+    tools: 'UNITY (C#), BLENDER',
     gallery: [],
+    en: {
+      team: 'TEAM',
+      role: 'PROGRAMMING, 3D MODELING',
+      desc: 'A three-level 3D puzzle game set in an underground seed vault in 2035.',
+      fullDesc: "“Keeper” is a three-level 3D puzzle game set in 2035 in an underground capsule. The player controls Keep, a robot whose mission is to stop the AI Aura and save precious plant seeds. The game is story-driven.\nIn the team, I was responsible for programming – I programmed the entire game. I also modeled the 3D objects shown in the gallery; the other models were made by my teammates.",
+      genre: 'PUZZLE',
+    },
   },
 ];
 
 
 // ── PROJECT CARD ──────────────────────────────────────────────────────────────
 
-function ProjectCard({ project, hidden, onClick }) {
+function ProjectCard({ project: base, hidden, onClick }) {
+  const { lang, t } = useLang();
+  const project = localizeProject(base, lang);
   const [bgImg] = useState(project.image || null);
+  const open = () => !hidden && onClick(base);
 
   return (
     <div
       className={`pcard${hidden ? ' pcard--hidden' : ''}`}
-      onClick={() => !hidden && onClick(project)}
+      onClick={open}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+      }}
       role="button"
+      tabIndex={0}
+      aria-label={`${project.title} – ${t.openProject}`}
     >
       {/* SVG kampų rėmeliai */}
       <svg className="pcard-corner pcard-corner--tl" viewBox="0 0 24 24" fill="none">
@@ -124,16 +171,45 @@ function ProjectCard({ project, hidden, onClick }) {
   );
 }
 
+// ── HELPERS ───────────────────────────────────────────────────────────────────
+
+// Grąžina true/false pagal CSS media query ir atsinaujina keičiant lango dydį
+function useMediaQuery(query) {
+  const get = () => typeof window !== 'undefined' && window.matchMedia(query).matches;
+  const [matches, setMatches] = useState(get);
+  useEffect(() => {
+    const mq = window.matchMedia(query);
+    const fn = () => setMatches(mq.matches);
+    fn();
+    mq.addEventListener('change', fn);
+    return () => mq.removeEventListener('change', fn);
+  }, [query]);
+  return matches;
+}
+
+const projectFromHash = () => {
+  const m = window.location.hash.match(/^#projektas\/(.+)$/);
+  return m ? PROJECTS.find(p => p.id === m[1]) || null : null;
+};
+
 // ── MAIN ──────────────────────────────────────────────────────────────────────
 
 export default function Portfolio() {
+  const { lang, t } = useLang();
   const [loaded, setLoaded] = useState(false);
   const [navScrolled, setNavScrolled] = useState(false);
   const [navOpen, setNavOpen] = useState(false);
-  const [activeProject, setActiveProject] = useState(null);
+  const [activeProject, setActiveProject] = useState(projectFromHash);
 
   const curRef = useRef(null);
   const ringRef = useRef(null);
+  const savedScroll = useRef(null);
+
+  // Monitorius rodomas tik vienoje vietoje (viršuje ≤991px, dešinėje ≥992px),
+  // kad vienu metu neveiktų du žaidimai
+  const monitorOnTop = useMediaQuery('(max-width: 991px)');
+  // Savas kursorius – tik įrenginiams su pele
+  const finePointer = useMediaQuery('(hover: hover) and (pointer: fine)');
 
 
   // Loader
@@ -142,6 +218,54 @@ export default function Portfolio() {
     return () => clearTimeout(id);
   }, []);
 
+  // Projekto puslapis turi savo adresą (#projektas/p1), todėl veikia naršyklės
+  // „Atgal“ mygtukas ir puslapio atnaujinimas
+  const openProject = (project) => {
+    savedScroll.current = window.scrollY;
+    window.history.pushState(null, '', `#projektas/${project.id}`);
+    setActiveProject(project);
+  };
+
+  const closeProject = () => {
+    if (window.location.hash.startsWith('#projektas/')) {
+      window.history.back(); // popstate uždarys projektą
+    } else {
+      setActiveProject(null);
+    }
+  };
+
+  useEffect(() => {
+    const onPop = () => setActiveProject(projectFromHash());
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+
+  // Grįžus iš projekto – atstatome slinkties vietą (o ne metame į puslapio viršų)
+  useEffect(() => {
+    if (activeProject) {
+      window.scrollTo(0, 0);
+      return;
+    }
+    const y = savedScroll.current;
+    if (y == null) return;
+    savedScroll.current = null;
+    requestAnimationFrame(() => {
+      const html = document.documentElement;
+      const prev = html.style.scrollBehavior;
+      html.style.scrollBehavior = 'auto';
+      window.scrollTo(0, y);
+      html.style.scrollBehavior = prev;
+    });
+  }, [activeProject]);
+
+  // Atidarytas mobilus meniu – užrakiname puslapio slinkimą
+  useEffect(() => {
+    document.body.style.overflow = navOpen ? 'hidden' : '';
+    if (!navOpen) return;
+    const onKey = (e) => e.key === 'Escape' && setNavOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [navOpen]);
 
 
   // Nav scroll
@@ -153,6 +277,7 @@ export default function Portfolio() {
 
   // Custom cursor
   useEffect(() => {
+    if (!finePointer) return;
     let mx = 0, my = 0, rx = 0, ry = 0, rafId;
     const onMove = (e) => {
       mx = e.clientX; my = e.clientY;
@@ -172,18 +297,23 @@ export default function Portfolio() {
     };
     rafId = requestAnimationFrame(loop);
     return () => { cancelAnimationFrame(rafId); document.removeEventListener('mousemove', onMove); };
-  }, []);
+  }, [finePointer, activeProject]);
 
   // Cursor hover
   useEffect(() => {
-    if (!loaded || activeProject) return;
+    if (!loaded || activeProject || !finePointer) return;
     const add = () => { curRef.current?.classList.add('hov'); ringRef.current?.classList.add('hov'); };
     const rem = () => { curRef.current?.classList.remove('hov'); ringRef.current?.classList.remove('hov'); };
-    document.querySelectorAll('a,button,.pcard,.pfbtn').forEach(el => {
+    const els = document.querySelectorAll('a,button,.pcard,.pfbtn');
+    els.forEach(el => {
       el.addEventListener('mouseenter', add);
       el.addEventListener('mouseleave', rem);
     });
-  }, [loaded, activeProject]);
+    return () => els.forEach(el => {
+      el.removeEventListener('mouseenter', add);
+      el.removeEventListener('mouseleave', rem);
+    });
+  }, [loaded, activeProject, finePointer]);
 
   // Scroll reveal
   useEffect(() => {
@@ -199,12 +329,40 @@ export default function Portfolio() {
     return () => obs.disconnect();
   }, [loaded, activeProject]);
 
+  // Telefone apatinis plazmos piešinys (#contact) turi prasidėti ties
+  // paskutinės projekto kortelės viršumi. Atstumą nuo kortelės viršaus iki
+  // #contact viršaus perduodame CSS kintamuoju --plasma-reach.
+  // offsetTop neįskaito reveal animacijos transform, todėl matavimas tikslus.
+  useEffect(() => {
+    if (!loaded || activeProject) return;
+    const contact = document.getElementById('contact');
+    const wrap = contact?.parentElement;
+    if (!contact || !wrap) return;
+    const topIn = (el) => {
+      let y = 0;
+      while (el && el !== wrap) { y += el.offsetTop; el = el.offsetParent; }
+      return y;
+    };
+    const update = () => {
+      const cards = document.querySelectorAll('#projects .pcard');
+      const last = cards[cards.length - 1];
+      if (!last) return;
+      const reach = Math.max(0, topIn(contact) - topIn(last));
+      contact.style.setProperty('--plasma-reach', `${reach}px`);
+    };
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(wrap);
+    window.addEventListener('resize', update);
+    return () => { ro.disconnect(); window.removeEventListener('resize', update); };
+  }, [loaded, activeProject, lang]);
+
   // Jei aktyvus projektas – rodome ProjectPage
   if (activeProject) {
     return (
       <ProjectPage
-        project={activeProject}
-        onBack={() => setActiveProject(null)}
+        project={localizeProject(activeProject, lang)}
+        onBack={closeProject}
       />
     );
   }
@@ -231,8 +389,8 @@ export default function Portfolio() {
       </div>
 
       {/* CURSOR */}
-      <div ref={curRef} id="cur" />
-      <div ref={ringRef} id="cur-ring" />
+      {finePointer && <div ref={curRef} id="cur" />}
+      {finePointer && <div ref={ringRef} id="cur-ring" />}
 
       {/* ── NAV ── */}
       <nav className={`pnav${navScrolled ? ' pnav--sc' : ''}${navOpen ? ' pnav--open' : ''}`}>
@@ -240,26 +398,36 @@ export default function Portfolio() {
 
           {/* Left: Logo */}
           <div className="pnav-left">
-            <img src={Logo} alt="logo" style={{ height: 80, width: 80, objectFit: 'contain' }} />
+            {/* Logotipo proporcijos 246:150 – 80px pločio, 49px aukščio (be tuščių
+                juostų virš ir po juo). Piešinio kairėje yra ~3px skaidrus kraštas,
+                todėl -3px – kad vizualiai būtų tiek pat nuo krašto kaip meniu dešinėje */}
+            <img src={Logo} alt="logo" style={{ height: 49, width: 80, objectFit: 'contain', marginLeft: -3, display: 'block' }} />
           </div>
 
           {/* Center: Links */}
           <ul className={`pnav-links${navOpen ? ' open' : ''}`}>
-            {NAV_LINKS.map(({ href, label }) => (
+            {NAV_LINKS.map(({ href, key }) => (
               <li key={href}>
                 <a href={href} onClick={() => setNavOpen(false)}>
-                  {label}
+                  {t.nav[key]}
                 </a>
               </li>
             ))}
+            {/* Telefone ir planšetėje kalbos – atidarytame meniu po nuorodomis
+                (kompiuteryje paslėpta, ten jungiklis dešinėje juostos pusėje) */}
+            <li className="pnav-lang-item">
+              <LangSwitch />
+            </li>
           </ul>
 
-          {/* Right: Hamburger */}
+          {/* Right: kalbos jungiklis (kompiuteryje) + Hamburger */}
           <div className="pnav-right">
+            <LangSwitch />
             <button
               className={`pnav-hbg${navOpen ? ' open' : ''}`}
               onClick={() => setNavOpen(v => !v)}
-              aria-label="Meniu"
+              aria-label={t.menu}
+              aria-expanded={navOpen}
             >
               <span /><span /><span />
             </button>
@@ -284,7 +452,7 @@ export default function Portfolio() {
 
           {/* Monitorius VIRŠ teksto — rodomas tik tablet/mobile (<768px) */}
           <div className="hero-monitor-top">
-            <GameMonitor />
+            {monitorOnTop && <GameMonitor />}
           </div>
 
           <div className="hero-wrapper">
@@ -298,7 +466,7 @@ export default function Portfolio() {
                 </h1>
                 <div className="px-3 px-lg-0">
                   <div className="hero-specs">
-                    {['Žaidimų kūrėja', 'Programuotoja', '3D Modeliuotoja'].map((s, i) => (
+                    {t.heroSpecs.map((s, i) => (
                       <span key={i} className="hero-spec">
                         {i !== 0 && <img src={Zvaigzde} alt="" width="14" height="14" />}
                         {s}
@@ -306,22 +474,19 @@ export default function Portfolio() {
                     ))}
                   </div>
 
-                  <p className="hero-desc">
-                    Kuriu interaktyvias 2D ir 3D žaidimų patirtis, jungiančias žaidimo
-                    mechanikas, aplinkų kūrimą ir vizualinį pasakojimą.
-                  </p>
+                  <p className="hero-desc">{t.heroDesc}</p>
                   <div className="hero-cta">
                     <a href="#projects" className="pbtn pbtn--fill">
-                      Žiūrėti darbus
+                      {t.ctaWork}
                     </a>
-                    <a href="#contact" className="pbtn pbtn--outline">Susisiekti</a>
+                    <a href="#contact" className="pbtn pbtn--outline">{t.ctaContact}</a>
                   </div>
                 </div>
               </div>
 
               {/* DEŠINĖ – žaidimas, rodomas tik desktop (≥769px tarpinis + ≥lg) */}
               <div className="col-lg-7 hero-right">
-                <GameMonitor />
+                {!monitorOnTop && <GameMonitor />}
               </div>
             </div>
           </div>
@@ -336,21 +501,19 @@ export default function Portfolio() {
 
       {/* ── CONTENT WRAPPER ── */}
       <div className="content-bg-wrap">
-        <img src={MobilePlasma1} className="mobile-plasma mp-1" alt="" />
-        <img src={MobilePlasma2} className="mobile-plasma mp-2" alt="" />
 
         {/* ── APIE ── */}
         <section id="about">
           <div className="container-fluid" style={{ paddingLeft: 48, paddingRight: 48 }}>
             <div className="row">
               <div className="col-12">
-                <h2 className="sec-title reveal">Apie mane</h2>
+                <h2 className="sec-title reveal">{t.aboutTitle}</h2>
               </div>
             </div>
             <div className="row g-5">
 
               {/* Nuotrauka */}
-              <div className="col-md-6 col-lg-5 reveal">
+              <div className="col-md-6 col-lg-5 about-photo-col reveal">
                 <div className="about-photo-wrap" style={{ width: '100%', height: '100%', overflow: 'hidden' }}>
                   {/* SVG kampų rėmeliai */}
                   <svg className="about-corner about-corner--tl" viewBox="0 0 24 24" fill="none">
@@ -365,12 +528,9 @@ export default function Portfolio() {
 
 
               {/* Tekstas */}
-              <div className="col-md-6 col-lg-7 reveal" style={{ transitionDelay: '0.15s' }}>
+              <div className="col-md-6 col-lg-7 about-text-col reveal" style={{ transitionDelay: '0.15s' }}>
                 <div className="about-text">
-                  <p>Esu Rusnė Stankevičiūtė – multimedijos ir kompiuterinio dizaino studentė Vilnius Tech universitete.</p>
-                  <p>Domiuosi žaidimų kūrimo procesu nuo pirminės koncepcijos ir scenarijaus iki dvimatės ir trimatės aplinkos kūrimo bei žaidimo mechanikų.</p>
-                  <p>Mano kūrybiniame kelyje yra tiek individualių, tiek komandinių projektų. Komandiniame darbe išmokau vertinti kiekvieno nario indėlį ir bendradarbiavimo svarbą, o savarankiški projektai padėjo atrasti savitą stilių – tamsų, minimalistinį ir futuristinį.</p>
-                  <p>Laisvalaikiu giliniuosi į žaidimų dizaino teoriją ir ieškau įkvėpimo ten, kur susilieja technologijos ir menas.</p>
+                  {t.about.map((para, i) => <p key={i}>{para}</p>)}
                 </div>
 
 
@@ -379,22 +539,32 @@ export default function Portfolio() {
           </div>
         </section>
 
-
-
-
+        {/* Plazmos piešinys tarp skyrių – rodomas tik ≤1199px (CSS).
+            Neužima vietos (aukštis 0): guli fone ir užlenda po abiem skyriais */}
+        <div className="plasma-divider plasma-divider--left" aria-hidden="true">
+          <div className="plasma-divider__art">
+            <img src={MobilePlasma1} alt="" />
+          </div>
+        </div>
 
         {/* ── PROJEKTAI ── */}
         <section id="projects">
           <div className="container-fluid" style={{ paddingLeft: 48, paddingRight: 48 }}>
-            <h2 className="sec-title reveal">Projektai</h2>
+            <h2 className="sec-title reveal">{t.projectsTitle}</h2>
 
             {/* Kortelės */}
+            {/* 4 projektai → 2×2 planšetėje, 4 eilutėje dideliame ekrane;
+                3 projektai → 3 eilutėje (kad neliktų vienos kortelės eilutėje) */}
             <div className="row g-4">
               {PROJECTS.map((p, i) => (
-                <div key={p.id} className="col-md-6 col-lg-4 reveal" style={{ transitionDelay: `${i * 0.1}s` }}>
+                <div
+                  key={p.id}
+                  className={`${PROJECTS.length % 4 === 0 ? 'col-sm-6 col-xl-3' : 'col-sm-6 col-lg-4'} reveal`}
+                  style={{ transitionDelay: `${i * 0.1}s` }}
+                >
                   <ProjectCard
                     project={p}
-                    onClick={setActiveProject}
+                    onClick={openProject}
                   />
                 </div>
               ))}
@@ -404,26 +574,29 @@ export default function Portfolio() {
 
         {/* ── KONTAKTAI ── */}
         <section id="contact">
+          {/* Antras plazmos piešinys (tik telefone) – nuo paskutinės projekto
+              kortelės viršaus iki puslapio apačios (žr. --plasma-reach) */}
+          <div className="plasma-contact" aria-hidden="true">
+            <img src={MobilePlasma2} alt="" />
+          </div>
           <div className="container-fluid" style={{ paddingLeft: 48, paddingRight: 48 }}>
             {/* Title — full width */}
             <div className="row">
               <div className="col-12 reveal">
-                <h2 className="contact-title">Susisiekime</h2>
+                <h2 className="contact-title">{t.contactTitle}</h2>
               </div>
             </div>
             {/* Desc + Icons — same row, aligned top */}
-            <div className="row align-items-start g-3 g-lg-5 flex-nowrap">
+            {/* Aprašymas kairėje, ikonos dešinėje – visuose ekranuose */}
+            <div className="row align-items-start g-3 g-sm-4 g-lg-5 flex-nowrap contact-row">
               <div className="col reveal">
-                <p className="contact-desc">
-                  Esu atvira komandiniams projektams, praktikai ir bet kokiam bendradarbiavimui
-                  žaidimų dizaino, 3D modeliavimo ar vizualinio dizaino srityse. Rašykite – atsakysiu.
-                </p>
+                <p className="contact-desc">{t.contactDesc}</p>
               </div>
 
               <div className="col-auto reveal" style={{ transitionDelay: '0.15s' }}>
                 <div className="contact-links-horizontal">
-                  <a href="mailto:[www.rusnstan@gmail.com]" className="contact-link-button btn-mail">
-                    <span className="contact-text">EL.PAŠTAS</span>
+                  <a href="mailto:www.rusnstan@gmail.com" className="contact-link-button btn-mail">
+                    <span className="contact-text">{t.email}</span>
                     <img src={IconMail} alt="email" className="contact-icon" />
                   </a>
 

@@ -1,23 +1,39 @@
 import { useEffect, useRef, useState } from 'react';
 import GalleryPage from './GalleryPage';
+import ProjectInfo from './ProjectInfo';
 import ArrowSvg from '../pictures/Rodykle.svg';
+import PlasmaBottom from '../pictures/Plasma3.2.svg';
+import { useLang } from '../i18n';
+
+// Ta pati riba kaip CSS (max-width: 768.98px) – kad ir esant trupmeniniam
+// ekrano pločiui (pvz. Windows mastelis 125%) JS ir CSS nesiskirtų
+const MOBILE_MQ = '(max-width: 768.98px)';
 
 export default function ProjectPage({ project, onBack }) {
+  const { t } = useLang();
   const [showGallery, setShowGallery] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const [entered, setEntered] = useState(false);
-  const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
+  const [isMobile, setIsMobile] = useState(() => window.matchMedia(MOBILE_MQ).matches);
   const videoRef = useRef(null);
 
   useEffect(() => {
     setLoaded(true);
     setEntered(true);
-    const handleResize = () => setIsMobile(window.innerWidth <= 768);
+    const handleResize = () => setIsMobile(window.matchMedia(MOBILE_MQ).matches);
     window.addEventListener('resize', handleResize);
     return () => {
       window.removeEventListener('resize', handleResize);
     };
   }, []);
+
+  // Escape – grįžti į projektų sąrašą
+  useEffect(() => {
+    if (showGallery) return;
+    const onKey = (e) => e.key === 'Escape' && onBack();
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [showGallery, onBack]);
 
   if (showGallery) {
     return <GalleryPage project={project} onBack={() => setShowGallery(false)} isMobile={isMobile} />;
@@ -46,15 +62,20 @@ export default function ProjectPage({ project, onBack }) {
 
       {/* Turinys */}
       <div className="project-content">
+        {/* Plasma3.2 – toks pat piešinys kaip kompiuterio galerijoje; puslapio
+            apačioje už „Nuotraukų galerija“. Telefone ir planšetėje –
+            kompiuteryje (≥992px) paslėptas CSS, nes ten fone rodomas projekto video */}
+        <img src={PlasmaBottom} alt="" aria-hidden="true" className="project-plasma-bottom" />
+
         {/* Atgal mygtukas (Top Left Arrow) */}
         <button className={`project-back ${entered ? 'anim-in' : ''}`} onClick={onBack}>
           <img
             src={ArrowSvg}
-            alt="Atgal"
+            alt={t.back}
             className="project-back-arrow"
             style={{
-              width: 48,
-              height: 48,
+              width: 36,
+              height: 36,
               filter: isMobile ? 'sepia(1) saturate(10) hue-rotate(-30deg)' : 'none'
             }}
           />
@@ -68,7 +89,7 @@ export default function ProjectPage({ project, onBack }) {
             <img
               src={project.titleSvg}
               alt={project.title}
-              className={`project-title-img ${project.id === 'p2' ? 'project-title-img--small' : ''}`}
+              className={`project-title-img ${project.titleSmall ? 'project-title-img--small' : ''}`}
             />
           ) : (
             <h1 className="project-title">{project.title}</h1>
@@ -91,20 +112,7 @@ export default function ProjectPage({ project, onBack }) {
 
         <div className={`project-separator ${entered ? 'anim-in' : ''}`} />
 
-        <div className={`project-info-grid ${entered ? 'anim-in' : ''}`}>
-          <div className="project-info-item">
-            <span className="project-info-label">Žanras</span>
-            <span className="project-info-val">{project.genre}</span>
-          </div>
-          <div className="project-info-item">
-            <span className="project-info-label">Metai</span>
-            <span className="project-info-val">{project.year}</span>
-          </div>
-          <div className="project-info-item">
-            <span className="project-info-label">Lygiai</span>
-            <span className="project-info-val">{project.levels}</span>
-          </div>
-        </div>
+        <ProjectInfo project={project} className={entered ? 'anim-in' : ''} />
 
         <div className={`project-desc-full ${entered ? 'anim-in' : ''}`}>
           {(project.fullDesc || project.desc || '').split('\n').map((para, i) => (
@@ -115,15 +123,15 @@ export default function ProjectPage({ project, onBack }) {
 
         {/* Link to Gallery + Original Arrow (Bottom Right) */}
         <div className={`project-gallery-link-wrap ${entered ? 'anim-in' : ''}`}>
-          <span className="project-gallery-label">NUOTRAUKŲ GALERIJA</span>
+          <span className="project-gallery-label">{t.gallery}</span>
           <button className="project-gallery-nav-btn" onClick={() => setShowGallery(true)}>
             <img
               src={ArrowSvg}
-              alt="Į galeriją"
+              alt={t.toGallery}
               className="project-gallery-arrow"
               style={{
-                width: 48,
-                height: 48,
+                width: 36,
+                height: 36,
                 filter: isMobile ? 'sepia(1) saturate(10) hue-rotate(-30deg)' : 'none'
               }}
             />

@@ -21,11 +21,28 @@ export default function GameMonitor() {
       H = canvas.height = screen.clientHeight;
     };
     resize();
-    const ro = new ResizeObserver(resize);
+    // Dydis keičiamas kitame kadre – taip išvengiama „ResizeObserver loop“ klaidos
+    let roFrame;
+    const ro = new ResizeObserver(() => {
+      cancelAnimationFrame(roFrame);
+      roFrame = requestAnimationFrame(resize);
+    });
     ro.observe(screen);
 
+    // Žaidimas sustoja, kai monitorius nematomas ekrane (taupo bateriją telefone)
+    let onScreen = true;
+    const io = new IntersectionObserver(([entry]) => {
+      const was = onScreen;
+      onScreen = entry.isIntersecting;
+      if (onScreen && !was && running) {
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(loop);
+      }
+    });
+    io.observe(screen);
+
     let raf, score, lives, player, bullets, alienBullets, aliens, particles, frame;
-    let alienDir, alienMoveTimer, running;
+    let alienDir, alienMoveTimer, running, restartTimer;
 
 
 
@@ -181,7 +198,7 @@ export default function GameMonitor() {
       ctx.font = '10px monospace';
       ctx.fillText('score: ' + score, W / 2, H / 2 + 8);
       ctx.textAlign = 'left';
-      setTimeout(() => { initGame(); raf = requestAnimationFrame(loop); }, 1500);
+      restartTimer = setTimeout(() => { initGame(); raf = requestAnimationFrame(loop); }, 1500);
     }
 
     function render() {
@@ -228,7 +245,7 @@ export default function GameMonitor() {
     }
 
     function loop() {
-      if (!running) return;
+      if (!running || !onScreen) return;
       update();
       render();
       raf = requestAnimationFrame(loop);
@@ -266,8 +283,11 @@ export default function GameMonitor() {
 
     return () => {
       cancelAnimationFrame(raf);
+      cancelAnimationFrame(roFrame);
+      clearTimeout(restartTimer);
       clearInterval(touchInterval);
       ro.disconnect();
+      io.disconnect();
 
       screen.removeEventListener('touchstart', onTouchStart);
       screen.removeEventListener('touchend', onTouchEnd);
@@ -282,7 +302,8 @@ export default function GameMonitor() {
         <div ref={screenRef} className="monitor-screen">
           <div className="hud-left">SCR: <span ref={scElRef}>0</span></div>
           <div className="hud-right"><span ref={lvElRef}>♦♦♦</span></div>
-          <canvas ref={canvasRef} style={{ display: 'block', width: '100%', height: '100%' }} />
+          {/* absolute – canvas nedidina monitoriaus aukščio (anksčiau telefone jis vis ilgėjo) */}
+          <canvas ref={canvasRef} style={{ position: 'absolute', inset: 0, display: 'block', width: '100%', height: '100%' }} />
         </div>
         <div className="monitor-glow" />
       </div>

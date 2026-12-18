@@ -18,6 +18,32 @@
   --ff-head: 'Barlow Condensed', sans-serif;
   --ff-mono: 'Bebas Neue', sans-serif;
   --ff-body: 'Bricolage Grotesque', sans-serif;
+
+  /* Vienas dydis visiems paprastiems tekstams (hero aprašymas, „Apie mane“,
+     „Susisiekime“, projekto aprašymas). Auga kartu su ekranu:
+     telefone 15px → planšetėje ~16–17px → kompiuteryje iki 19px */
+  --fs-text: clamp(15px, 13px + 0.4vw, 19px);
+  --lh-text: 1.8;
+
+  /* Raudonos skiriamosios linijos projekto puslapyje ir galerijoje –
+     visur vienodo storio ir spalvos. Piešiamos kaip rėmelis (border), nes
+     jis visada nupiešiamas ryškiai, sveikais ekrano taškais (pvz. esant
+     Windows mastelio 125%) */
+  --red-line-w: 2px;
+  --red-line-c: rgba(216, 72, 32, 0.6);
+  --red-line: var(--red-line-w) solid var(--red-line-c);
+}
+
+/* Paprasti tekstai lygiuojami nuo krašto iki krašto.
+   hyphens – naršyklė gali kelti žodžius, kad neliktų didelių tarpų */
+.hero-desc,
+.about-text p,
+.contact-desc,
+.project-desc-full p,
+.pcard-desc {
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
 }
 
 
@@ -189,8 +215,30 @@ button {
   transition: padding .3s;
 }
 
-.pnav--sc .pnav-inner {
-  padding: 4px 48px;
+/* Slenkant logotipas ir meniu lieka savo vietoje (padding nekeičiamas) –
+   atsiranda tamsi juosta už jų, o patys šiek tiek sumažėja: logotipas
+   prie kairiojo krašto, brūkšneliai – prie dešiniojo */
+.pnav-left,
+.pnav-right {
+  transition: transform .3s;
+}
+
+.pnav-left {
+  transform-origin: left center;
+}
+
+.pnav-right {
+  transform-origin: right center;
+}
+
+.pnav--sc .pnav-left,
+.pnav--sc .pnav-right {
+  transform: scale(0.8);
+}
+
+/* Atidarius meniu brūkšneliai (kryžiukas) – įprasto dydžio */
+.pnav--open .pnav-right {
+  transform: none;
 }
 
 .pnav-logo {
@@ -201,10 +249,17 @@ button {
 
 
 /* Center section */
+/* Nuorodos tiksliai ekrano centre: horizontaliai – per puslapio vidurį,
+   vertikaliai – per juostos (ir logotipo) vidurį. Bootstrap ul turi
+   padding-left 2rem ir margin-bottom 1rem – jie stumdavo tekstą
+   16px į dešinę ir į viršų, todėl nuimami */
 .pnav-links {
   position: absolute;
   left: 50%;
-  transform: translateX(-50%);
+  top: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  padding: 0;
   font-family: var(--ff-mono);
   font-size: 20px;
   letter-spacing: .08em;
@@ -274,6 +329,85 @@ button {
   background: rgba(216, 72, 32, 1);
 }
 
+/* Kalbos jungiklis LT / EN. Kompiuteryje – dešinėje navigacijos pusėje,
+   telefone ir planšetėje – atidarytame meniu po nuorodomis.
+   Pasirinkta kalba – balta, kita – blankesnė */
+.lang-switch {
+  position: relative;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  font-family: var(--ff-mono);
+  font-size: 20px;
+  letter-spacing: .08em;
+  line-height: 1;
+}
+
+.lang-switch-item {
+  display: flex;
+  align-items: center;
+}
+
+.lang-switch-sep {
+  margin: 0 8px;
+  color: rgba(216, 72, 32, 0.6);
+}
+
+.lang-switch-btn {
+  background: none;
+  border: 0;
+  padding: 6px 2px;
+  font: inherit;
+  letter-spacing: inherit;
+  color: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  transition: color .2s;
+}
+
+.lang-switch-btn:hover {
+  color: rgb(216, 72, 32);
+}
+
+.lang-switch-btn.is-active {
+  color: #fff;
+  cursor: default;
+}
+
+.lang-switch-btn:focus-visible {
+  outline: 1px solid rgb(216, 72, 32);
+  outline-offset: 2px;
+}
+
+/* Meniu punktas su kalbomis – tik telefone ir planšetėje */
+.pnav-lang-item {
+  display: none;
+}
+
+@media (max-width: 991.98px) {
+  /* Juostoje lieka tik logotipas ir brūkšneliai */
+  .pnav-right .lang-switch {
+    display: none;
+  }
+
+  /* Kalbos – meniu sąraše po „Kontaktai“, tokio pat dydžio kaip nuorodos */
+  .pnav-lang-item {
+    display: flex;
+    justify-content: center;
+  }
+
+  .pnav-lang-item .lang-switch {
+    font-size: 24px;
+  }
+}
+
+/* Kompiuteryje slenkant jungiklis nemažėja – kaip ir nuorodos centre
+   (mažėja tik logotipas) */
+@media (min-width: 992px) {
+  .pnav--sc .pnav-right {
+    transform: none;
+  }
+}
+
 /* ── HERO ────────────────────────────────────────────────────────────────── */
 #hero {
   position: relative;
@@ -339,7 +473,9 @@ button {
 .hero-name {
   font-family: var(--ff-head);
   font-weight: 900;
-  font-size: 10em;
+  /* Mastelis pagal ekrano plotį – 1400–1800px ekranuose pavardė
+     nebelenda už žaidimo monitoriaus */
+  font-size: clamp(3rem, 7.4vw, 9.5rem);
   line-height: 0.88;
   letter-spacing: .01em;
   color: #fff;
@@ -376,8 +512,8 @@ button {
   max-width: 600px;
   font-family: var(--ff-body);
   font-weight: 200;
-  font-size: 16px;
-  line-height: 1.85;
+  font-size: var(--fs-text);
+  line-height: var(--lh-text);
   color: rgb(255, 255, 255);
   margin-bottom: 20px;
 }
@@ -579,7 +715,8 @@ section {
   top: 0;
   left: 0;
   right: 0;
-  bottom: 0;
+  /* Po piešiniu paliekama vietos – puslapis nesibaigia piešinio kraštu */
+  bottom: clamp(60px, 7vw, 140px);
   background-image: url('pictures/Plasma1.svg');
   background-size: 100%;
   background-repeat: no-repeat;
@@ -588,11 +725,140 @@ section {
   z-index: 0;
 }
 
-.mobile-plasma {
+/* Telefono plazmos piešiniai – nuo 600px paslėpti: bet kokiame iPade
+   (ir iPad mini 744px) bei kompiuteryje – tik vienas didelis Plasma1 fonas */
+.plasma-divider,
+.plasma-contact {
   display: none;
-  position: absolute;
-  pointer-events: none;
-  z-index: 0;
+}
+
+/* Tik telefone (<600px) – du piešiniai per visą ekrano plotį (pagal
+   telefono maketą), didelis Plasma1 fonas paslėptas:
+   1) ties „Apie mane“ → „Projektai“ riba, užlenda po tekstu;
+   2) nuo paskutinės projekto kortelės iki puslapio apačios.
+   Jie neužima vietos išdėstyme */
+@media (max-width: 599.98px) {
+  .content-bg-wrap::before {
+    display: none;
+  }
+}
+
+@media (max-width: 991.98px) {
+  /* Tarpas tarp skyrių mažėja kartu su ekranu: 60px telefone → 100px */
+  #about,
+  #projects,
+  #contact {
+    --sec-gap: clamp(60px, 9vw, 100px);
+    padding-top: var(--sec-gap);
+    padding-bottom: var(--sec-gap);
+  }
+
+  /* Sluoksniai (iš apačios į viršų): apatinis piešinys (už projektų,
+     z 0) → viršutinis piešinys (z 1, apatinis palenda po juo) → turinys (z 2) */
+  .content-bg-wrap #about>.container-fluid,
+  .content-bg-wrap #projects>.container-fluid,
+  .content-bg-wrap #contact>.container-fluid {
+    position: relative;
+    z-index: 2;
+  }
+
+  .plasma-divider {
+    display: block;
+    position: relative;
+    height: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  /* Piešiniai sukurti telefono makete per visą ekrano plotį (393px pločio
+     sluoksniai), todėl rodomi per visą plotį ir natūralių proporcijų –
+     telefone matosi visas piešinys, kaip makete. Platesniame ekrane
+     aukštis apribotas iki 1000px: tada rodoma vidurinė dalis, o viršus
+     ir apačia švelniai išblunka */
+  .plasma-divider__art {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: var(--art-h);
+    overflow: hidden;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  }
+
+  /* 1) „Apie mane“ → „Projektai“: centras ties skyrių riba,
+     viršutinė pusė užlenda po „Apie mane“ tekstu */
+  .plasma-divider__art {
+    --art-h: min(calc(100vw * 978 / 393), 1000px);
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .plasma-divider__art img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 50%;
+  }
+
+  /* Tekstas virš piešinių – švelnus tamsus „halo“ aplink raides,
+     kad tekstas visada gerai matytųsi */
+  .content-bg-wrap .sec-title,
+  .content-bg-wrap .contact-title,
+  .content-bg-wrap .about-text p,
+  .content-bg-wrap .contact-desc,
+  .content-bg-wrap .contact-text {
+    text-shadow:
+      0 0 3px rgba(19, 16, 38, 0.95),
+      0 0 10px rgba(19, 16, 38, 0.9),
+      0 0 22px rgba(19, 16, 38, 0.8);
+  }
+}
+
+/* Planšetė / iPad (600–991px): tik vienas piešinys – didelis Plasma1 fonas,
+   kaip kompiuteryje; telefono piešiniai paslėpti */
+@media (min-width: 600px) and (max-width: 991.98px) {
+  .plasma-divider {
+    display: none;
+  }
+}
+
+/* Telefonas (<600px): antrasis piešinys per visą plotį iki puslapio apačios.
+   Piešinio viršus – tik siaura juosta centre (už kortelės); prie ekrano
+   kraštų jis prasideda ~39% aukščio. Ta vieta sulygiuojama su paskutinės
+   projekto kortelės viršumi – bet kokiame telefone piešinys matosi šalia
+   kortelės nuo pat jos viršaus. --plasma-reach (atstumas nuo kortelės
+   viršaus iki #contact viršaus) nustatomas Portfolio.js */
+@media (max-width: 599.98px) {
+  .plasma-contact {
+    /* Piešinys nedidinamas – ne didesnis nei originalaus dydžio per ekrano
+       plotį (--art-h). Jei originalus aukštis didesnis nei reikia iki
+       puslapio apačios – apačia apkerpama (baigiasi ties puslapio apačia) */
+    --art-h: calc(100vw * 1078 / 393);
+    --box-h: min(var(--art-h), calc((100% + var(--plasma-reach, 0px)) / 0.61));
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(-1 * var(--plasma-reach, 0px) - 0.39 * var(--box-h));
+    height: var(--box-h);
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+    /* Viršus ir apačia švelniai išblunka */
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 6%, #000 92%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 6%, #000 92%, transparent 100%);
+  }
+
+  .plasma-contact img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* piešinio 39% eilutė = kortelės viršus (box'o 39%) */
+    object-position: center 39%;
+  }
 }
 
 /* ── MOBILE ≤768px: padding + monitor + names ─────────────────────────────── */
@@ -606,6 +872,25 @@ section {
 #about>.container-fluid {
   position: relative;
   z-index: 1;
+}
+
+/* ≥992px: nuotraukos stulpelis tik tokio pločio kaip nuotrauka (iki 465px),
+   o tekstas užima likusią vietą – taip dideliame ekrane tarp nuotraukos ir
+   teksto nelieka tuščio ploto, lieka tik tarpas, kuris auga su ekranu */
+@media (min-width: 992px) {
+  #about .row.g-5 {
+    --bs-gutter-x: clamp(48px, 5vw, 96px);
+  }
+
+  .about-photo-col {
+    flex: 0 0 auto;
+    width: calc(min(465px, 41.667%) + var(--bs-gutter-x));
+  }
+
+  .about-text-col {
+    flex: 1 1 0;
+    width: auto;
+  }
 }
 
 .about-photo-wrap {
@@ -700,8 +985,8 @@ section {
   color: rgb(255, 255, 255);
   font-family: var(--ff-body);
   font-weight: 200;
-  font-size: 20px;
-  line-height: 1.9;
+  font-size: var(--fs-text);
+  line-height: var(--lh-text);
   max-width: 850px;
 }
 
@@ -799,11 +1084,21 @@ section {
 /* Card */
 .pcard {
   position: relative;
-  height: 650px;
+  /* Portretinė proporcija vietoj fiksuoto 650px aukščio – kortelės
+     nebūna siauros ir aukštos planšetėse */
+  aspect-ratio: 3 / 4;
+  max-height: 680px;
+  width: 100%;
   background: var(--dark);
   border: 1px solid rgba(216, 72, 32, 0.4);
   cursor: pointer;
   overflow: hidden;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.pcard:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 4px;
 }
 
 .pcard:hover {
@@ -905,10 +1200,12 @@ section {
   overflow: hidden;
   transform: translateY(6px);
   transition: opacity .25s ease, max-height .25s ease, transform .25s ease;
+  /* Linija prasideda ten pat, kur pavadinimas ir aprašymas (be atitraukimo);
+     tarpas virš linijos (nuo pavadinimo raidžių) ir po ja (iki aprašymo
+     raidžių) vienodas – ~10px */
   border-top: 1px solid rgba(255, 255, 255, 0.35);
-  padding-top: 8px;
-  margin-left: 4px;
-  margin-right: 4px;
+  margin-top: 4px;
+  padding-top: 4px;
 }
 
 .pcard:hover .pcard-desc,
@@ -960,9 +1257,9 @@ section {
 .contact-desc {
   font-family: var(--ff-body);
   font-weight: 200;
-  font-size: 20px;
+  font-size: var(--fs-text);
   color: rgb(255, 255, 255);
-  line-height: 1.9;
+  line-height: var(--lh-text);
   max-width: 600px;
 }
 
@@ -1066,6 +1363,8 @@ section {
   position: fixed;
   inset: 0;
   overflow-y: auto;
+  /* 100vw pločio apatinis piešinys neturi sukelti horizontalios slinkties */
+  overflow-x: hidden;
   opacity: 0;
   transition: opacity .5s;
 }
@@ -1156,17 +1455,52 @@ section {
 .project-desc-full {
   font-family: var(--ff-body);
   font-weight: 300;
-  font-size: 16px;
+  font-size: var(--fs-text);
   color: rgba(255, 255, 255, 0.9);
-  line-height: 1.8;
-  max-width: 1200px;
-  /* Stretched but still readable */
+  line-height: var(--lh-text);
+  /* Tekstas per visą turinio plotį – iki dešiniojo krašto paraštės */
+  max-width: none;
   margin-bottom: 40px;
   white-space: pre-wrap;
 }
 
 .project-desc-full p {
   margin-bottom: 0.9em;
+}
+
+/* Plazmos piešinys (Plasma3.2) 2 ir 3 lygio apačioje kairėje – toks pat
+   kaip kompiuterio galerijoje: planšetėje 60% ekrano pločio, telefone
+   (≤768px) – per visą plotį. Už teksto (z-index -1 savo konteinerio viduje) */
+.project-plasma-bottom {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: min(60vw, 971px);
+  height: auto;
+  z-index: -1;
+  pointer-events: none;
+}
+
+@media (max-width: 768.98px) {
+  .project-plasma-bottom {
+    width: 100vw;
+  }
+}
+
+/* 2 lygis kompiuteryje (≥992px): fone rodomas projekto video – piešinio nereikia */
+@media (min-width: 992px) {
+  .project-content > .project-plasma-bottom {
+    display: none;
+  }
+}
+
+/* Tekstas ant piešinio – tamsus šešėlis aplink raides */
+.project-desc-full p,
+.project-gallery-label {
+  text-shadow:
+    0 0 3px rgba(8, 11, 26, 0.9),
+    0 0 10px rgba(8, 11, 26, 0.8),
+    0 0 22px rgba(8, 11, 26, 0.7);
 }
 
 .project-desc-full p:last-child {
@@ -1228,10 +1562,15 @@ section {
   transform: scaleX(-1) scale(1.2) !important;
 }
 
-/* Info grid animated border */
+/* Projekto informacija (ProjectInfo.js):
+   viršuje trumpi faktai vienoje eilutėje, atskirti plonomis raudonomis
+   vertikaliomis linijomis; po horizontalia linija – rolė ir įrankiai,
+   kiekvienas savo eilutėje (pavadinimų stulpelis + reikšmių stulpelis) */
 .project-info-grid {
+  --info-pad: clamp(6px, 2.4vw, 22px);
   display: flex;
-  gap: 32px;
+  flex-direction: column;
+  gap: 12px;
   margin-bottom: 8px;
   padding-bottom: 16px;
 }
@@ -1240,6 +1579,70 @@ section {
   display: flex;
   flex-direction: column;
   gap: 4px;
+}
+
+/* Labai siauruose ekranuose (<360px), jei netilptų – keliasi į kitą
+   eilutę, o ne išlenda už ekrano krašto */
+.project-info-main {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 10px;
+}
+
+.project-info-main .project-info-item {
+  padding: 0 var(--info-pad);
+  border-left: var(--red-line);
+}
+
+.project-info-main .project-info-item:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.project-info-main .project-info-item:last-child {
+  padding-right: 0;
+}
+
+.project-info-extra {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  column-gap: 20px;
+  row-gap: 6px;
+  padding-top: 12px;
+  border-top: var(--red-line);
+}
+
+/* Pavadinimas ir reikšmė tampa tinklelio langeliais – visi pavadinimai
+   viename stulpelyje, reikšmės prasideda ties ta pačia vieta */
+.project-info-extra .project-info-item {
+  display: contents;
+}
+
+/* Plačiame ekrane – visi laukai vienoje eilutėje, tarp visų – linijos */
+@media (min-width: 1200px) {
+  .project-info-grid {
+    flex-direction: row;
+    gap: 0;
+  }
+
+  .project-info-extra {
+    display: flex;
+    column-gap: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  /* Vienoje eilutėje tarpas po „Projektas“ – toks pat kaip tarp kitų */
+  .project-info-main .project-info-item:last-child {
+    padding-right: var(--info-pad);
+  }
+
+  .project-info-extra .project-info-item {
+    display: flex;
+    padding: 0 var(--info-pad);
+    border-left: var(--red-line);
+  }
 }
 
 .project-info-label {
@@ -1262,14 +1665,14 @@ section {
 
 /* ── GALLERY STATS BETWEEN RED LINES ────────────────────────────────────── */
 .gal-stats-lines-wrap {
-  padding: 0 80px;
+  padding: 0 var(--gal-x);
   position: relative;
   z-index: 1;
 }
 
 .gal-red-line {
-  height: 1px;
-  background: rgba(216, 72, 32, 0.6);
+  height: 0;
+  border-top: var(--red-line);
   margin: 0 0px;
 }
 
@@ -1332,6 +1735,18 @@ section {
 
 /* ── GAL-PAGE (used by GalleryPage.js) ───────────────────────────────────── */
 .gal-page {
+  /* Vienas šoninis atstumas visai galerijai (kompiuteris/planšetė):
+     pavadinimas, raudonos linijos, lygio pavadinimas, nuotrauka ir
+     skaičiai lygiuojami prie tų pačių kairio ir dešinio kraštų.
+     Min. 64px – kad mažesnė „atgal“ rodyklė (24–60px) niekada
+     neužsidengtų su pavadinimu */
+  --gal-x: clamp(64px, 5vw, 80px);
+  /* Nuotraukų skydelio viršutinė paraštė (turinys centruojamas ekrano
+     aukštyje, nuotraukos dydis – pagal likusį aukštį) */
+  --gal-top: 88px;
+  /* Stačiame ekrane (klasė gal-fit) – tarpas nuo informacijos linijos iki
+     nuotraukų (kompiuteryje virš nuotraukos telpa skaičiai) */
+  --gal-fit-top: 88px;
   position: fixed;
   inset: 0;
   z-index: 300;
@@ -1354,7 +1769,7 @@ section {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: 30px 80px;
+  padding: 30px var(--gal-x);
 }
 
 .gal-back-v {
@@ -1416,8 +1831,8 @@ section {
 
 .project-separator {
   width: 100%;
-  height: 1px;
-  background: rgba(216, 72, 32, 0.6);
+  height: 0;
+  border-top: var(--red-line);
   margin-bottom: 32px;
 }
 
@@ -1460,9 +1875,12 @@ section {
 /* ── RESPONSIVE ──────────────────────────────────────────────────────────── */
 
 /* ── NAV hamburger ≤991px ── */
-@media (max-width: 991px) {
+@media (max-width: 991.98px) {
+  /* Logotipas ir trys brūkšneliai nuo kraštų ir nuo viršaus atitraukti
+     tiek pat, kiek turinys: telefone 20px (planšetėje 48px – žr. žemiau).
+     Logotipo piešinio skaidrus kraštas kompensuojamas -3px (Portfolio.js) */
   .pnav-inner {
-    padding: 16px 20px;
+    padding: 20px 20px 12px;
   }
 
   .pnav-hbg {
@@ -1598,7 +2016,7 @@ section {
 }
 
 /* ── 769px–1400px: hero-row lieka row, viskas mažėja su vw ── */
-@media (min-width: 769px) and (max-width: 1400px) {
+@media (min-width: 769px) and (max-width: 1400.98px) {
   .monitor-wrap {
     width: clamp(220px, 34vw, 500px);
     flex-shrink: 0;
@@ -1615,16 +2033,11 @@ section {
   }
 
   .hero-name {
-    font-size: clamp(3rem, 7.5vw, 10em);
     white-space: nowrap;
   }
 
   .hero-spec {
     font-size: clamp(11px, 1.6vw, 20px);
-  }
-
-  .hero-desc {
-    font-size: clamp(11px, 1.3vw, 16px);
   }
 
   .pbtn {
@@ -1651,7 +2064,7 @@ section {
 }
 
 /* ── 769px–991px: tablet — monitorius virš teksto ── */
-@media (min-width: 769px) and (max-width: 991px) {
+@media (min-width: 769px) and (max-width: 991.98px) {
 
   /* Paslėpti desktop monitorių dešinėje */
   .hero-right {
@@ -1659,8 +2072,10 @@ section {
   }
 
   /* Rodyti monitorių viršuje */
+  /* Tarpas tarp kompiuterio stovo ir vardo – kad neliestų */
   .hero-monitor-top {
     display: flex;
+    margin-bottom: 40px;
   }
 
   /* Tablet dyžio monitorius — kvadratinis, didesnis nei mobile */
@@ -1686,9 +2101,29 @@ section {
     max-width: 100% !important;
   }
 
+  /* Planšetė: kompiuteris prasideda netoli meniu juostos (anksčiau
+     virš jo likdavo ~130px tuščios vietos), apačioje – mažesnis tarpas */
   .hero-container {
-    padding-top: 110px;
-    padding-bottom: 80px;
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+
+  /* Logotipas ir trys brūkšneliai – 48px nuo kraštų ir nuo viršaus,
+     kaip turinys planšetėje */
+  .pnav-inner {
+    padding: 48px 48px 16px;
+  }
+
+  /* Tekstas iškart po monitoriumi – stačioje planšetėje anksčiau buvo
+     centruojamas (100vh − 200px) aukščio bloke, todėl virš ir po juo
+     likdavo po ~300px tuščios vietos */
+  .hero-wrapper {
+    min-height: auto;
+    align-items: flex-start;
+  }
+
+  #hero {
+    min-height: auto;
   }
 
   /* Pavardė beveik iki dešiniojo krasto — žinomai didesnis už desktop pusiau-plotį */
@@ -1705,7 +2140,6 @@ section {
 
   /* Aprašymas */
   .hero-desc {
-    font-size: clamp(13px, 1.8vw, 17px);
     max-width: 75vw;
   }
 
@@ -1733,6 +2167,13 @@ section {
 
   /* ── Gallery tablet ── */
 
+  /* Viršutinis plazmos piešinys planšetėje – per visą plotį, kad stačiame
+     ekrane neliktų didelio tuščio ploto virš pavadinimo */
+  .gal-plasma-top {
+    width: 100% !important;
+    height: 75% !important;
+  }
+
   /* heroRef wrapper — 100vh, turinys apačioje */
   .gal-hero-wrap-tablet {
     height: 100vh;
@@ -1743,47 +2184,49 @@ section {
 
   .gal-hero-v {
     min-height: auto;
-    padding: 0 64px 0;
+    padding: 0 var(--gal-x) 0;
     justify-content: flex-end;
     flex-shrink: 0;
   }
 
   .gal-stats-lines-wrap {
-    padding: 0 64px;
+    padding: 0 var(--gal-x);
     margin-bottom: 0;
     flex-shrink: 0;
   }
 
-  /* Panel wrapper — column: skaičiai viršuje, tada turinys */
+  /* Pavadinimas + nuotrauka – viena grupė, centruota ekrano aukštyje:
+     stačioje planšetėje laisva vieta pasiskirsto viršuje ir apačioje,
+     o ne lieka didelis tuščias plotas po nuotrauka */
   .gal-panel-wrapper-tablet {
     flex-direction: column !important;
     align-items: flex-start !important;
-    justify-content: flex-end !important;
-    padding: 0 0 4vh 0 !important;
+    justify-content: center !important;
+    padding: 72px 0 4vh 0 !important;
   }
 
-  /* Skaičiai — static, dešinėje, be didelių tarpų */
+  /* Planšetėje skaičiai yra pavadinimo eilutėje – užtenka mažesnio tarpo */
+  .gal-page {
+    --gal-fit-top: 48px;
+  }
+
+  /* Skaičiai – toje pačioje eilutėje kaip lygio pavadinimas, prie
+     dešiniojo krašto (lygiai su nuotraukos dešiniuoju kraštu) */
   .gal-slide-counter {
-    position: relative !important;
-    top: auto !important;
-    bottom: auto !important;
-    right: auto !important;
-    left: auto !important;
-    padding: 4px 40px 4px 0;
+    position: static !important;
+    margin-left: auto;
     font-size: 15px !important;
-    width: 100%;
-    box-sizing: border-box;
-    text-align: right !important;
   }
 
-  /* Inner row: linija + pavadinimas + nuotrauka */
+  /* Planšetėje pavadinimas virš nuotraukos, o nuotrauka – per visą plotį
+     (stačiame ekrane šalia pavadinimo ji likdavo maža) */
   .gal-panel-inner-tablet {
     display: flex !important;
-    flex-direction: row !important;
-    align-items: center !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
     width: 100% !important;
-    padding: 0 40px 10px 48px !important;
-    gap: 20px !important;
+    padding: 0 var(--gal-x) 10px var(--gal-x) !important;
+    gap: 16px !important;
     box-sizing: border-box !important;
   }
 
@@ -1798,17 +2241,55 @@ section {
     gap: 16px !important;
   }
 
+  /* Vertikali linija – tik pavadinimo aukščio */
+  .gal-panel-title-col > div {
+    height: 1.2em !important;
+    font-size: 2.5em;
+  }
+
+  .gal-panel-title-col h3 {
+    font-size: 2.5em !important;
+  }
+
   /* Media */
   .gal-panel-media {
-    flex: 1 !important;
+    flex: none !important;
+    width: 100% !important;
     height: auto !important;
     align-items: center !important;
     padding: 0 !important;
   }
 }
 
+/* Galerija stačiame ekrane (JS prideda klasę gal-fit): viskas viename
+   ekrane – viršutinė dalis (piešinys, pavadinimas, informacija) sumažinama
+   iki likusios vietos, nuotraukos iškart po ja, apatinis piešinys ekrano
+   apačioje. Taip viršuje ir apačioje nelieka didelių tuščių tarpų */
+.gal-fit .gal-hero-wrap-tablet {
+  height: var(--gal-hero-fit) !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.gal-fit .gal-hero-v {
+  min-height: 0;
+  flex-shrink: 0;
+}
+
+.gal-fit .gal-panel-wrapper-tablet {
+  justify-content: flex-start !important;
+  padding-top: var(--gal-fit-top) !important;
+}
+
+/* Skydelis 100vh aukščio, bet matoma tik jo viršutinė dalis – apatinį
+   piešinį pakeliame iki ekrano apačios */
+.gal-fit .gal-plasma-corner {
+  bottom: var(--gal-hero-fit) !important;
+}
+
 /* ── ≤768px: hero-right slepiamas, hero-monitor-top rodomas viršuje ── */
-@media (max-width: 768px) {
+@media (max-width: 768.98px) {
 
   /* Project cards — portretinė proporcija, auga su pločiu */
   .pcard {
@@ -1824,7 +2305,7 @@ section {
   /* Rodyti monitorių viršuje */
   .hero-monitor-top {
     display: flex;
-    margin-bottom: 28px;
+    margin-bottom: 36px;
   }
 
   /* hero-row — tik tekstas, pilnas plotis */
@@ -1880,7 +2361,7 @@ section {
 
 
 
-@media (max-width: 768px) {
+@media (max-width: 768.98px) {
 
   /* Match ProjectPage/GalleryPage 20px side padding */
   #hero {
@@ -1915,27 +2396,6 @@ section {
     letter-spacing: 0em;
   }
 
-  /* Hide desktop background on mobile, show mobile plasma */
-  .content-bg-wrap::before {
-    display: none;
-  }
-
-  .mobile-plasma {
-    display: block;
-  }
-
-  .mp-1 {
-    top: 20%;
-    left: 0;
-    width: 100vw;
-  }
-
-  .mp-2 {
-    top: 62%;
-    right: 0;
-    width: 100vw;
-  }
-
   .gal-stats-lines-wrap {
     padding: 0 24px;
   }
@@ -1949,6 +2409,7 @@ section {
   /* Project Page Mobile */
   .project-page.is-mobile {
     overflow-y: auto;
+    overflow-x: hidden;
     background: var(--bg-darker);
   }
 
@@ -1995,13 +2456,19 @@ section {
 
   .is-mobile .project-info-grid {
     margin-bottom: 16px;
-    gap: 20px;
   }
 
   .is-mobile .project-desc-full {
-    font-size: 14px;
-    line-height: 1.6;
     color: rgba(255, 255, 255, 0.85);
+  }
+
+  /* Tekstas ant piešinio – tamsus šešėlis aplink raides */
+  .is-mobile .project-desc-full p,
+  .is-mobile .project-gallery-label {
+    text-shadow:
+      0 0 3px rgba(38, 8, 1, 0.95),
+      0 0 10px rgba(38, 8, 1, 0.9),
+      0 0 22px rgba(38, 8, 1, 0.8);
   }
 
   .project-mobile-decor {
@@ -2025,8 +2492,8 @@ section {
     top: 72px;
     left: 0;
     right: 0;
-    height: 1px;
-    background: rgba(216, 72, 32, 0.7);
+    height: 0;
+    border-top: var(--red-line);
     z-index: 10;
   }
 
@@ -2047,8 +2514,8 @@ section {
   }
 
   .project-gallery-nav-btn img {
-    width: 48px !important;
-    height: 48px !important;
+    width: 36px !important;
+    height: 36px !important;
   }
 
   .project-page.is-mobile {
@@ -2083,7 +2550,7 @@ section {
   }
 }
 
-@media (max-width: 576px) {
+@media (max-width: 576.98px) {
   section {
     padding: 60px 7px;
   }
@@ -2128,10 +2595,13 @@ section {
     letter-spacing: 0em;
   }
 
+  /* Trys teiginiai po vardu – anksčiau buvo priverstinai 11px vienoje
+     eilutėje; dabar didesni ir, jei netelpa, keliasi į kitą eilutę */
   .hero-specs {
     padding: 0;
-    gap: 3px;
-    flex-wrap: nowrap;
+    column-gap: 8px;
+    row-gap: 2px;
+    flex-wrap: wrap;
     align-items: center;
     overflow: visible;
   }
@@ -2139,10 +2609,10 @@ section {
   .hero-spec {
     display: flex;
     align-items: center;
-    gap: 3px;
+    gap: 6px;
     font-family: var(--ff-mono);
-    font-size: 11px;
-    letter-spacing: .02em;
+    font-size: clamp(16px, 4.6vw, 20px);
+    letter-spacing: .04em;
     color: rgb(255, 255, 255);
     text-transform: uppercase;
     white-space: nowrap;
@@ -2161,11 +2631,6 @@ section {
 
   .hero-desc {
     max-width: 420px;
-    font-family: var(--ff-body);
-    font-weight: 200;
-    font-size: 13px;
-    line-height: 1.85;
-    color: rgb(255, 255, 255);
     margin-bottom: 35px;
   }
 
@@ -2202,15 +2667,23 @@ section {
     letter-spacing: .02em;
   }
 
+  /* Telefone ikonos dešinėje nuo aprašymo, viena šalia kitos */
+  .contact-links-horizontal {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
   .contact-link-button {
-    width: 55px;
-    height: 65px;
+    width: auto;
+    height: auto;
+    padding: 0;
   }
 
   .btn-mail .contact-icon,
   .btn-linkedin .contact-icon {
-    width: 50px;
-    height: 50px;
+    width: clamp(52px, 15vw, 64px);
+    height: clamp(52px, 15vw, 64px);
   }
 
 
@@ -2227,11 +2700,166 @@ section {
 
 
   .contact-desc {
-    font-family: var(--ff-body);
-    font-weight: 200;
-    font-size: 13px;
-    color: rgb(255, 255, 255);
-    line-height: 1.9;
-    max-width: 440px;
+    max-width: 100%;
+  }
+}
+
+/* ── TELEFONAS: HERO BLOKAS NUO KRAŠTO IKI KRAŠTO ───────────────────────── */
+@media (max-width: 768.98px) {
+
+  /* Nuimame Bootstrap eilutės paraštes – blokas lygiuojasi su kitais skyriais */
+  .hero-row {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .hero-left {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  /* STANKEVIČIŪTĖ užpildo visą plotį: teksto plotis ≈ 5.81 × šrifto dydis,
+     o turinio plotis = ekranas − 2×20px paraštės */
+  .hero-name em {
+    font-size: calc((100vw - 44px) / 5.85);
+  }
+
+  /* Trys teiginiai vienoje eilutėje, lygiuoti kairėje */
+  .hero-specs {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    column-gap: 7px;
+  }
+
+  .hero-spec {
+    font-size: clamp(13px, 4.1vw, 22px);
+  }
+
+  /* Aprašymas per visą plotį */
+  .hero-desc {
+    max-width: none;
+  }
+
+  /* Abu mygtukai kartu užima visą plotį */
+  .hero-cta {
+    gap: 12px;
+  }
+
+  .pbtn {
+    flex: 1 1 0;
+    width: auto;
+    max-width: none;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+}
+
+/* ── LIEČIAMI EKRANAI (be pelės) ─────────────────────────────────────────── */
+@media (hover: none) {
+
+  /* Aprašymas matomas visada – liečiant „hover“ neegzistuoja */
+  .pcard-desc {
+    opacity: 1;
+    max-height: 240px;
+    transform: none;
+  }
+
+  .pcard:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .pcard:hover .pcard-bg {
+    transform: none;
+  }
+
+  .pcard:active {
+    transform: scale(0.98);
+  }
+}
+
+/* ── KOMPIUTERIS (≥992px) ───────────────────────────────────────────────── */
+@media (min-width: 992px) {
+  /* Hero lygiai ekrano aukščio (anksčiau 100vh + 75px – slenkanti juosta
+     likdavo už ekrano, o turinys atrodė per žemai). Turinys centruojamas
+     tarp meniu juostos ir slenkančios juostos, šiek tiek aukščiau */
+  .hero-container {
+    padding-top: 20px;
+  }
+
+  .hero-wrapper {
+    min-height: calc(100vh - 245px);
+  }
+}
+
+/* Planšetėje ir kompiuteryje kontaktų užrašai („EL.PAŠTAS“ / „LINKEDIN“)
+   lygiuojami pagal tekstą: jų raidžių viršus – lygiai su aprašymo pirmos
+   eilutės raidėmis (anksčiau užrašai buvo ~11px aukščiau); ikonos po jais */
+@media (min-width: 577px) {
+  .contact-links-horizontal {
+    margin-top: 11px;
+  }
+}
+
+/* Kompiuteryje aprašymo ir užrašų šriftai kitokio dydžio – poslinkis mažesnis */
+@media (min-width: 992px) {
+  .contact-links-horizontal {
+    margin-top: 6px;
+  }
+}
+
+/* ── PLANŠETĖ (stačia, ≥992px, pvz. iPad Pro 1024×1366) ─────────────────── */
+/* Hero buvo per visą (labai aukštą) ekraną, o turinys centruotas, todėl
+   virš ir po juo likdavo po ~450px tuščios vietos. Dabar hero tik tokio
+   aukščio, kiek reikia turiniui */
+@media (min-width: 992px) and (orientation: portrait) {
+  #hero {
+    min-height: auto;
+  }
+
+  .hero-wrapper {
+    min-height: auto;
+  }
+
+  .hero-container {
+    padding-top: 60px;
+    padding-bottom: 70px;
+  }
+}
+
+/* Planšetėse / iPaduose (600–1199px) didelis fono piešinys pakeltas aukščiau */
+@media (min-width: 600px) and (max-width: 1199.98px) {
+  .content-bg-wrap::before {
+    bottom: calc(clamp(60px, 7vw, 140px) + 28vw);
+  }
+}
+
+/* ── KLAVIATŪROS FOKUSAS ─────────────────────────────────────────────────── */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+}
+
+/* ── MAŽIAU JUDESIO (sistemos nustatymas „Reduce motion“) ────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .marquee-track {
+    animation: none;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .anim-in {
+    animation: none;
+    opacity: 1;
+    transform: none;
   }
 }
