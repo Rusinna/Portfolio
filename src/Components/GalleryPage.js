@@ -79,7 +79,7 @@ const GALLERY_DATA = {
   },
 
   // Android programėlės – emuliatoriaus ekrano nuotraukos, po kelis ekranus greta
-  'selfie-kamera': {
+  'akimirka': {
     sections: [
       { title: S('KOREGAVIMAS', 'ADJUSTING'), photos: [CameraAdjust], type: 'image' },
       { title: S('REDAKTORIUS', 'EDITOR'), photos: [CameraEditor], type: 'image' },

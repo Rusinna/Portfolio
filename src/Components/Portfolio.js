@@ -161,10 +161,10 @@ const WEB_PROJECTS = [
 // image – keli programėlės ekranai greta (16:9), cardImage – vienas ekranas
 const APP_PROJECTS = [
   {
-    id: 'selfie-kamera', cat: 'app',
-    title: 'Selfie Kamera',
+    id: 'akimirka', cat: 'app',
+    title: 'Akimirka',
     desc: 'Android kameros ir nuotraukų redagavimo programėlė su veido atpažinimu.',
-    fullDesc: "„Selfie Kamera“ – Android programėlė nuotraukoms fotografuoti ir redaguoti. Fotografuojama per CameraX: galima rinktis priekinę ar galinę kamerą ir laikmatį.\nML Kit atpažįsta veidus nuotraukoje, todėl ausys, nosis, akys, ūsai ar gėlių vainikas automatiškai uždedami ant veido, o veidą galima ir sulieti ar supikseliuoti. Redaktoriuje galima piešti pirštu, pridėti tekstą ar sveikinimą, rėmelį ir filtrą; veiksmus galima atšaukti ir grąžinti.\nNuotrauką galima pasukti, apversti, apkirpti pagal pasirinktą santykį ir koreguoti šviesumą, kontrastą bei sodrumą. Galima redaguoti ir nuotrauką iš telefono galerijos. Išsaugotos nuotraukos rodomos programėlės galerijoje, iš kurios jas galima atidaryti, redaguoti, ištrinti ar pasidalinti bet kurioje programėlėje. Programėlė veikia lietuvių ir anglų kalbomis.",
+    fullDesc: "„Akimirka“ – Android programėlė nuotraukoms fotografuoti ir redaguoti. Fotografuojama per CameraX: galima rinktis priekinę ar galinę kamerą ir laikmatį.\nML Kit atpažįsta veidus nuotraukoje, todėl ausys, nosis, akys, ūsai ar gėlių vainikas automatiškai uždedami ant veido, o veidą galima ir sulieti ar supikseliuoti. Redaktoriuje galima piešti pirštu, pridėti tekstą ar sveikinimą, rėmelį ir filtrą; veiksmus galima atšaukti ir grąžinti.\nNuotrauką galima pasukti, apversti, apkirpti pagal pasirinktą santykį ir koreguoti šviesumą, kontrastą bei sodrumą. Galima redaguoti ir nuotrauką iš telefono galerijos. Išsaugotos nuotraukos rodomos programėlės galerijoje, iš kurios jas galima atidaryti, redaguoti, ištrinti ar pasidalinti bet kurioje programėlėje. Programėlė veikia lietuvių ir anglų kalbomis.",
     bgColor: '#0e0c12',
     image: imgCamera,
     cardImage: imgCameraCard,
@@ -175,9 +175,9 @@ const APP_PROJECTS = [
     tools: 'KOTLIN, JETPACK COMPOSE, CAMERAX, ML KIT',
     gallery: [],
     en: {
-      title: 'Selfie Camera',
+      title: 'Akimirka',
       desc: 'An Android camera and photo editing app with face detection.',
-      fullDesc: "“Selfie Camera” is an Android app for taking and editing photos. Photos are taken with CameraX, with a front or back camera and a self-timer.\nML Kit detects faces in the photo, so ears, a nose, eyes, a mustache or a flower crown are placed on the face automatically, and a face can also be blurred or pixelated. The editor supports finger drawing, text and greetings, frames and filters, with undo and redo.\nA photo can be rotated, mirrored, cropped to a chosen aspect ratio, and its brightness, contrast and saturation adjusted. Photos from the phone’s gallery can be edited too. Saved photos appear in the app’s own gallery, where they can be opened, edited, deleted or shared to any app. The app is available in Lithuanian and English.",
+      fullDesc: "Akimirka (Lithuanian for “a moment”) is an Android app for taking and editing photos. Photos are taken with CameraX, with a front or back camera and a self-timer.\nML Kit detects faces in the photo, so ears, a nose, eyes, a mustache or a flower crown are placed on the face automatically, and a face can also be blurred or pixelated. The editor supports finger drawing, text and greetings, frames and filters, with undo and redo.\nA photo can be rotated, mirrored, cropped to a chosen aspect ratio, and its brightness, contrast and saturation adjusted. Photos from the phone’s gallery can be edited too. Saved photos appear in the app’s own gallery, where they can be opened, edited, deleted or shared to any app. The app is available in Lithuanian and English.",
       kind: 'ANDROID APP',
       team: 'SOLO',
       role: 'PROGRAMMING, DESIGN',
