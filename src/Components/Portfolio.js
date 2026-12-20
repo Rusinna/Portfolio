@@ -132,7 +132,7 @@ const WEB_PROJECTS = [
     id: 'kadras', cat: 'web',
     title: 'KADRAS',
     desc: 'Fotografavimo ir filmavimo įrangos nuomos platforma, sukurta komandoje dviese.',
-    fullDesc: "KADRAS – internetinė fotografavimo ir filmavimo įrangos nuomos platforma. Fotografai, videografai ir kūrybinių industrijų studentai joje gali išsinuomoti fotoaparatų, objektyvų, apšvietimo ir kitos įrangos, o savininkai – išnuomoti savo įrangą.\nPlatformoje yra įrangos katalogas su filtrais ir komplektų pasiūlymais, rezervacijų kalendorius su automatiniu patvirtinimu, trys atsiėmimo būdai (paštomatas, visą parą veikianti spintelė arba gyvai), atsiliepimai ir atskiros nuomininko bei savininko paskyros.\nTai Programų sistemų inžinerijos kursinis projektas, kurį kūrėme dviese: nuo projekto plano, reikalavimų specifikacijos ir dizaino Figmoje iki veikiančios sistemos, jos testavimo ir vartotojo vadovo.",
+    fullDesc: "KADRAS – internetinė fotografavimo ir filmavimo įrangos nuomos platforma. Fotografai, videografai ir kūrybinių industrijų studentai joje gali išsinuomoti fotoaparatų, objektyvų, apšvietimo ir kitos įrangos, o savininkai – išnuomoti savo įrangą.\nPlatformoje yra įrangos katalogas su filtrais ir komplektų pasiūlymais, rezervacijų kalendorius su automatiniu patvirtinimu, trys atsiėmimo būdai (paštomatas, visą parą veikianti spintelė arba gyvai), atsiliepimai ir atskiros nuomininko bei savininko paskyros.\nTai Programų sistemų inžinerijos kursinis projektas, kurį kūrėme dviese: nuo projekto plano, reikalavimų specifikacijos ir dizaino Figmoje iki veikiančios sistemos, jos testavimo ir vartotojo vadovo. Komandoje buvau atsakinga už programavimą ir duomenų bazės sukūrimą.",
     bgColor: '#161616',
     image: imgKadras,
     cardImage: imgKadrasCard, // kortelei – vertikali ištrauka iš nuotraukos
@@ -140,13 +140,15 @@ const WEB_PROJECTS = [
     year: '2026',
     kind: 'WEB PLATFORMA',
     team: 'KOMANDINIS',
+    role: 'PROGRAMAVIMAS, DUOMENŲ BAZĖ',
     tools: 'PHP, MYSQL, JAVASCRIPT, FIGMA',
     gallery: [],
     en: {
       desc: 'A photo and video equipment rental platform, built in a team of two.',
-      fullDesc: "KADRAS is an online rental platform for photo and video equipment. Photographers, videographers and creative industry students can rent cameras, lenses, lighting and other gear, while owners can list their own equipment for rent.\nThe platform includes an equipment catalog with filters and bundle suggestions, a reservation calendar with automatic confirmation, three pickup options (parcel locker, 24/7 locker or in person), reviews, and separate renter and owner accounts.\nIt is a Software Systems Engineering course project that we built as a team of two – from the project plan, requirements specification and Figma design to a working system, its testing and the user manual.",
+      fullDesc: "KADRAS is an online rental platform for photo and video equipment. Photographers, videographers and creative industry students can rent cameras, lenses, lighting and other gear, while owners can list their own equipment for rent.\nThe platform includes an equipment catalog with filters and bundle suggestions, a reservation calendar with automatic confirmation, three pickup options (parcel locker, 24/7 locker or in person), reviews, and separate renter and owner accounts.\nIt is a Software Systems Engineering course project that we built as a team of two – from the project plan, requirements specification and Figma design to a working system, its testing and the user manual. In the team, I was responsible for programming and building the database.",
       kind: 'WEB PLATFORM',
       team: 'TEAM',
+      role: 'PROGRAMMING, DATABASE',
     },
   },
 ];
