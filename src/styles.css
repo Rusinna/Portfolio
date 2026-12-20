@@ -1380,7 +1380,8 @@ section {
   height: 85px;
 }
 
-.btn-linkedin .contact-icon {
+.btn-linkedin .contact-icon,
+.btn-github .contact-icon {
   width: 75px;
   height: 80px;
 }
@@ -2007,7 +2008,8 @@ section {
   }
 
   .btn-mail .contact-icon,
-  .btn-linkedin .contact-icon {
+  .btn-linkedin .contact-icon,
+  .btn-github .contact-icon {
     width: 65px;
     height: 85px;
   }
@@ -2730,7 +2732,8 @@ section {
   }
 
   .btn-mail .contact-icon,
-  .btn-linkedin .contact-icon {
+  .btn-linkedin .contact-icon,
+  .btn-github .contact-icon {
     width: clamp(52px, 15vw, 64px);
     height: clamp(52px, 15vw, 64px);
   }
@@ -2750,6 +2753,20 @@ section {
 
   .contact-desc {
     max-width: 100%;
+  }
+
+  /* Trys ikonos šalia teksto jį per daug suspaustų – telefone jos po aprašymu */
+  .contact-row {
+    flex-wrap: wrap !important;
+  }
+
+  .contact-row > .col-auto {
+    width: 100%;
+  }
+
+  .contact-links-horizontal {
+    justify-content: flex-start;
+    gap: 22px;
   }
 }
 

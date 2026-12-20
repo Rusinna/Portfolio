@@ -19,6 +19,7 @@ import imgCameraCard from '../pictures/cameraapp/kortele.jpg';
 //Icons
 import IconMail from '../pictures/Gmail.svg';
 import IconLinkedIn from '../pictures/LinkedIn.svg';
+import IconGitHub from '../pictures/GitHub.svg';
 import Logo from '../pictures/LOGO.svg';
 import Zvaigzde from '../pictures/Zvaigzde.svg';
 
@@ -703,6 +704,11 @@ export default function Portfolio() {
                   <a href="https://www.linkedin.com/in/rusn%C4%97-stankevi%C4%8Di%C5%ABt%C4%97-946b90261/" target="_blank" rel="noreferrer" className="contact-link-button btn-linkedin">
                     <span className="contact-text">LINKEDIN</span>
                     <img src={IconLinkedIn} alt="LinkedIn" className="contact-icon" />
+                  </a>
+
+                  <a href="https://github.com/Rusinna" target="_blank" rel="noreferrer" className="contact-link-button btn-github">
+                    <span className="contact-text">GITHUB</span>
+                    <img src={IconGitHub} alt="GitHub" className="contact-icon" />
                   </a>
                 </div>
               </div>
