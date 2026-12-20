@@ -30,8 +30,8 @@ export const STRINGS = {
     menu: 'Meniu',
     nav: { about: 'Apie', projects: 'Projektai', contact: 'Kontaktai' },
 
-    heroSpecs: ['Žaidimų kūrėja', 'Programuotoja'],
-    heroDesc: 'Kuriu interaktyvias 2D ir 3D žaidimų patirtis, jungiančias žaidimo mechanikas, aplinkų kūrimą ir vizualinį pasakojimą.',
+    heroSpecs: ['Programuotoja', 'Žaidimų kūrėja'],
+    heroDesc: 'Programuoju žaidimus, Android programėles ir web projektus – nuo idėjos ir dizaino iki veikiančio rezultato.',
     ctaWork: 'Žiūrėti darbus',
     ctaContact: 'Susisiekti',
 
@@ -72,8 +72,8 @@ export const STRINGS = {
     menu: 'Menu',
     nav: { about: 'About', projects: 'Projects', contact: 'Contact' },
 
-    heroSpecs: ['Game Developer', 'Programmer'],
-    heroDesc: 'I create interactive 2D and 3D game experiences that bring together game mechanics, environment design and visual storytelling.',
+    heroSpecs: ['Programmer', 'Game Developer'],
+    heroDesc: 'I develop games, Android apps and web projects – from the idea and design to a working result.',
     ctaWork: 'View my work',
     ctaContact: 'Get in touch',
 
