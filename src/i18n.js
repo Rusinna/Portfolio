@@ -45,6 +45,7 @@ export const STRINGS = {
     projectsTitle: 'Projektai',
     gamesTitle: 'Žaidimai',
     webTitle: 'Web projektai',
+    appsTitle: 'Programėlės',
     openProject: 'atidaryti projektą',
 
     contactTitle: 'Susisiekime',
@@ -86,6 +87,7 @@ export const STRINGS = {
     projectsTitle: 'Projects',
     gamesTitle: 'Games',
     webTitle: 'Web projects',
+    appsTitle: 'Apps',
     openProject: 'open project',
 
     contactTitle: 'Let’s connect',

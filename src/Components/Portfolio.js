@@ -11,6 +11,10 @@ import img3d from '../pictures/3d2.png';
 import imgKadras from '../pictures/kadras/pagrindinis.jpg';
 import imgKadrasCard from '../pictures/kadras/kortele.jpg';
 import imgKadrasBg from '../pictures/kadras/fonas.jpg';
+import imgConverter from '../pictures/unitconverter/pagrindinis.jpg';
+import imgConverterCard from '../pictures/unitconverter/kortele.jpg';
+import imgCamera from '../pictures/cameraapp/pagrindinis.jpg';
+import imgCameraCard from '../pictures/cameraapp/kortele.jpg';
 
 //Icons
 import IconMail from '../pictures/Gmail.svg';
@@ -153,7 +157,58 @@ const WEB_PROJECTS = [
   },
 ];
 
-const ALL_PROJECTS = [...PROJECTS, ...WEB_PROJECTS];
+// Android programėlės – kaip web projektai: be video ir pavadinimo SVG.
+// image – keli programėlės ekranai greta (16:9), cardImage – vienas ekranas
+const APP_PROJECTS = [
+  {
+    id: 'selfie-kamera', cat: 'app',
+    title: 'Selfie Kamera',
+    desc: 'Android kameros ir nuotraukų redagavimo programėlė su veido atpažinimu.',
+    fullDesc: "„Selfie Kamera“ – Android programėlė nuotraukoms fotografuoti ir redaguoti. Fotografuojama per CameraX: galima rinktis priekinę ar galinę kamerą ir laikmatį.\nML Kit atpažįsta veidus nuotraukoje, todėl ausys, nosis, akys, ūsai ar gėlių vainikas automatiškai uždedami ant veido, o veidą galima ir sulieti ar supikseliuoti. Redaktoriuje galima piešti pirštu, pridėti tekstą ar sveikinimą, rėmelį ir filtrą; veiksmus galima atšaukti ir grąžinti.\nNuotrauką galima pasukti, apversti, apkirpti pagal pasirinktą santykį ir koreguoti šviesumą, kontrastą bei sodrumą. Galima redaguoti ir nuotrauką iš telefono galerijos. Išsaugotos nuotraukos rodomos programėlės galerijoje, iš kurios jas galima atidaryti, redaguoti, ištrinti ar pasidalinti bet kurioje programėlėje. Programėlė veikia lietuvių ir anglų kalbomis.",
+    bgColor: '#0e0c12',
+    image: imgCamera,
+    cardImage: imgCameraCard,
+    year: '2026',
+    kind: 'ANDROID PROGRAMĖLĖ',
+    team: 'SAVARANKIŠKAS',
+    role: 'PROGRAMAVIMAS, DIZAINAS',
+    tools: 'KOTLIN, JETPACK COMPOSE, CAMERAX, ML KIT',
+    gallery: [],
+    en: {
+      title: 'Selfie Camera',
+      desc: 'An Android camera and photo editing app with face detection.',
+      fullDesc: "“Selfie Camera” is an Android app for taking and editing photos. Photos are taken with CameraX, with a front or back camera and a self-timer.\nML Kit detects faces in the photo, so ears, a nose, eyes, a mustache or a flower crown are placed on the face automatically, and a face can also be blurred or pixelated. The editor supports finger drawing, text and greetings, frames and filters, with undo and redo.\nA photo can be rotated, mirrored, cropped to a chosen aspect ratio, and its brightness, contrast and saturation adjusted. Photos from the phone’s gallery can be edited too. Saved photos appear in the app’s own gallery, where they can be opened, edited, deleted or shared to any app. The app is available in Lithuanian and English.",
+      kind: 'ANDROID APP',
+      team: 'SOLO',
+      role: 'PROGRAMMING, DESIGN',
+    },
+  },
+  {
+    id: 'vienetu-keitiklis', cat: 'app',
+    title: 'Vienetų keitiklis',
+    desc: 'Android vienetų ir valiutų keitiklis su tikrais ECB kursais.',
+    fullDesc: "Vienetų keitiklis – Android programėlė, kuri konvertuoja ilgį, svorį, valiutą, temperatūrą, plotą, tūrį, greitį ir duomenų kiekį.\nValiutų kursai gaunami iš Europos centrinio banko per Frankfurter API ir išsaugomi telefone, todėl keitiklis veikia ir be interneto. Konvertavimus galima išsaugoti istorijoje (Room duomenų bazė), filtruoti pagal kategoriją ir ištrinti.\nNustatymuose galima pasirinkti kalbą (lietuvių ar anglų), tamsią temą ir skaičių po kablelio kiekį – jie išlieka uždarius programėlę (DataStore). Programėlė sukurta pagal MVVM architektūrą, o skaičiavimų logika patikrinta vienetų testais.",
+    bgColor: '#0e0c12',
+    image: imgConverter,
+    cardImage: imgConverterCard,
+    year: '2026',
+    kind: 'ANDROID PROGRAMĖLĖ',
+    team: 'SAVARANKIŠKAS',
+    role: 'PROGRAMAVIMAS, DIZAINAS',
+    tools: 'KOTLIN, JETPACK COMPOSE, ROOM, DATASTORE',
+    gallery: [],
+    en: {
+      title: 'Unit Converter',
+      desc: 'An Android unit and currency converter with live ECB rates.',
+      fullDesc: "Unit Converter is an Android app that converts length, weight, currency, temperature, area, volume, speed and data size.\nCurrency rates come from the European Central Bank via the Frankfurter API and are cached on the phone, so the converter also works offline. Conversions can be saved to a history (Room database), filtered by category and deleted.\nIn the settings you can choose the language (Lithuanian or English), a dark theme and the number of decimal places – they persist after the app is closed (DataStore). The app follows the MVVM architecture, and the conversion logic is covered by unit tests.",
+      kind: 'ANDROID APP',
+      team: 'SOLO',
+      role: 'PROGRAMMING, DESIGN',
+    },
+  },
+];
+
+const ALL_PROJECTS = [...PROJECTS, ...WEB_PROJECTS, ...APP_PROJECTS];
 
 // Kortelių stulpeliai: 4 projektai → 2×2 planšetėje, 4 eilutėje dideliame
 // ekrane; kitaip – po 3 eilutėje (kad neliktų vienos kortelės eilutėje)
@@ -590,10 +645,11 @@ export default function Portfolio() {
           <div className="container-fluid" style={{ paddingLeft: 48, paddingRight: 48 }}>
             <h2 className="sec-title reveal">{t.projectsTitle}</h2>
 
-            {/* Dvi skiltys: žaidimai ir web projektai (kortelės tokio pat dydžio) */}
+            {/* Skiltys: žaidimai, web projektai ir programėlės (kortelės tokio pat dydžio) */}
             {[
               { key: 'games', title: t.gamesTitle, list: PROJECTS },
               { key: 'web', title: t.webTitle, list: WEB_PROJECTS },
+              { key: 'apps', title: t.appsTitle, list: APP_PROJECTS },
             ].map((group, gi) => (
               <div key={group.key} className={`proj-group${gi > 0 ? ' proj-group--next' : ''}`}>
                 <h3 className="sec-subtitle reveal">{group.title}</h3>

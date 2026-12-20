@@ -24,6 +24,12 @@ import KadrasBookings from '../pictures/kadras/rezervacijos.jpg';
 import KadrasBundles from '../pictures/kadras/komplektai.jpg';
 import KadrasRenter from '../pictures/kadras/nuomininkas.jpg';
 import KadrasNewItem from '../pictures/kadras/nauja_iranga.jpg';
+import CameraAdjust from '../pictures/cameraapp/koregavimas.png';
+import CameraEditor from '../pictures/cameraapp/redagavimas.png';
+import CameraGallery from '../pictures/cameraapp/galerija.png';
+import ConverterMain from '../pictures/unitconverter/konvertavimas.png';
+import ConverterHistory from '../pictures/unitconverter/istorija.png';
+import ConverterSettings from '../pictures/unitconverter/nustatymai.png';
 import { useLang, pick } from '../i18n';
 import ProjectInfo from './ProjectInfo';
 
@@ -69,6 +75,22 @@ const GALLERY_DATA = {
       { title: S('SAVININKAS', 'OWNER'), photos: [KadrasOwner], type: 'image' },
       { title: S('NAUJA ĮRANGA', 'NEW ITEM'), photos: [KadrasNewItem], type: 'image' },
       { title: S('REZERVACIJOS', 'BOOKINGS'), photos: [KadrasBookings], type: 'image' },
+    ]
+  },
+
+  // Android programėlės – emuliatoriaus ekrano nuotraukos, po kelis ekranus greta
+  'selfie-kamera': {
+    sections: [
+      { title: S('KOREGAVIMAS', 'ADJUSTING'), photos: [CameraAdjust], type: 'image' },
+      { title: S('REDAKTORIUS', 'EDITOR'), photos: [CameraEditor], type: 'image' },
+      { title: S('GALERIJA', 'GALLERY'), photos: [CameraGallery], type: 'image' },
+    ]
+  },
+  'vienetu-keitiklis': {
+    sections: [
+      { title: S('KONVERTAVIMAS', 'CONVERTING'), photos: [ConverterMain], type: 'image' },
+      { title: S('ISTORIJA', 'HISTORY'), photos: [ConverterHistory], type: 'image' },
+      { title: S('NUSTATYMAI', 'SETTINGS'), photos: [ConverterSettings], type: 'image' },
     ]
   },
 };
