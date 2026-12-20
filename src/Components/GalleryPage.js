@@ -14,12 +14,20 @@ import V125 from '../pictures/0001-0125.mp4';
 import V250 from '../pictures/0001-0250.mp4';
 import V060 from '../pictures/0001-0060.mp4';
 import V240 from '../pictures/0001-0240.mp4';
+import KadrasHome from '../pictures/kadras/pagrindinis.jpg';
+import KadrasCatalog from '../pictures/kadras/katalogas.jpg';
+import KadrasItem from '../pictures/kadras/iranga.jpg';
+import KadrasCalendar from '../pictures/kadras/kalendorius.jpg';
+import KadrasOrder from '../pictures/kadras/uzsakymas.jpg';
+import KadrasOwner from '../pictures/kadras/savininkas.jpg';
+import KadrasBookings from '../pictures/kadras/rezervacijos.jpg';
 import { useLang, pick } from '../i18n';
 import ProjectInfo from './ProjectInfo';
 
 // Skyrių pavadinimai abiem kalbomis
 const LEVEL = n => ({ lt: `${n} LYGIS`, en: `LEVEL ${n}` });
 const OBJECTS_3D = { lt: '3D OBJEKTAI', en: '3D OBJECTS' };
+const S = (lt, en) => ({ lt, en });
 
 const GALLERY_DATA = {
   p1: {
@@ -42,6 +50,19 @@ const GALLERY_DATA = {
       { title: LEVEL(1), photos: [Keeper1], type: 'image' },
       { title: LEVEL(2), photos: [Keeper2], type: 'image' },
       { title: LEVEL(3), photos: [Keeper3], type: 'image' },
+    ]
+  },
+
+  // KADRAS – sistemos ekrano nuotraukos (iš projekto dokumentacijos)
+  kadras: {
+    sections: [
+      { title: S('PAGRINDINIS', 'HOME'), photos: [KadrasHome], type: 'image' },
+      { title: S('KATALOGAS', 'CATALOG'), photos: [KadrasCatalog], type: 'image' },
+      { title: S('ĮRANGA', 'EQUIPMENT'), photos: [KadrasItem], type: 'image' },
+      { title: S('KALENDORIUS', 'CALENDAR'), photos: [KadrasCalendar], type: 'image' },
+      { title: S('UŽSAKYMAS', 'ORDER'), photos: [KadrasOrder], type: 'image' },
+      { title: S('SAVININKAS', 'OWNER'), photos: [KadrasOwner], type: 'image' },
+      { title: S('REZERVACIJOS', 'BOOKINGS'), photos: [KadrasBookings], type: 'image' },
     ]
   },
 };

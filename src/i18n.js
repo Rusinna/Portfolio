@@ -43,12 +43,15 @@ export const STRINGS = {
     ],
 
     projectsTitle: 'Projektai',
+    gamesTitle: 'Žaidimai',
+    webTitle: 'Web projektai',
     openProject: 'atidaryti projektą',
 
     contactTitle: 'Susisiekime',
     contactDesc: 'Ieškau praktikos ir esu atvira darbo pasiūlymams žaidimų kūrimo srityje. Jei turite pasiūlymą – rašykite, atsakysiu.',
     email: 'EL.PAŠTAS',
 
+    kind: 'Tipas',
     genre: 'Žanras',
     year: 'Metai',
     levels: 'Lygiai',
@@ -58,8 +61,8 @@ export const STRINGS = {
     gallery: 'NUOTRAUKŲ GALERIJA',
     toGallery: 'Į galeriją',
     back: 'Atgal',
-    prevLevel: 'Ankstesnis lygis',
-    nextLevel: 'Kitas lygis',
+    prevLevel: 'Ankstesnė nuotrauka',
+    nextLevel: 'Kita nuotrauka',
   },
 
   en: {
@@ -81,12 +84,15 @@ export const STRINGS = {
     ],
 
     projectsTitle: 'Projects',
+    gamesTitle: 'Games',
+    webTitle: 'Web projects',
     openProject: 'open project',
 
     contactTitle: 'Let’s connect',
     contactDesc: 'I’m looking for an internship and I’m open to job opportunities in game development. If you have an offer, drop me a message – I’ll get back to you.',
     email: 'EMAIL',
 
+    kind: 'Type',
     genre: 'Genre',
     year: 'Year',
     levels: 'Levels',
@@ -96,8 +102,8 @@ export const STRINGS = {
     gallery: 'GALLERY',
     toGallery: 'Open gallery',
     back: 'Back',
-    prevLevel: 'Previous level',
-    nextLevel: 'Next level',
+    prevLevel: 'Previous slide',
+    nextLevel: 'Next slide',
   },
 };
 

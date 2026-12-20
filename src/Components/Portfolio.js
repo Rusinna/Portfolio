@@ -8,6 +8,9 @@ import Profile from '../pictures/profile.png';
 import img2d from '../pictures/2d2.png';
 import imgKeeper from '../pictures/Keeper_plakatas.png';
 import img3d from '../pictures/3d2.png';
+import imgKadras from '../pictures/kadras/pagrindinis.jpg';
+import imgKadrasCard from '../pictures/kadras/kortele.jpg';
+import imgKadrasBg from '../pictures/kadras/fonas.jpg';
 
 //Icons
 import IconMail from '../pictures/Gmail.svg';
@@ -121,13 +124,46 @@ const PROJECTS = [
   },
 ];
 
+// Web projektai – atskira skiltis po žaidimais. Neturi video ir pavadinimo
+// SVG: projekto puslapyje fone rodoma ekrano nuotrauka (image), pavadinimas –
+// tekstu. Vietoj žanro – tipas (kind)
+const WEB_PROJECTS = [
+  {
+    id: 'kadras', cat: 'web',
+    title: 'KADRAS',
+    desc: 'Fotografavimo ir filmavimo įrangos nuomos platforma, sukurta komandoje dviese.',
+    fullDesc: "KADRAS – internetinė fotografavimo ir filmavimo įrangos nuomos platforma. Fotografai, videografai ir kūrybinių industrijų studentai joje gali išsinuomoti fotoaparatų, objektyvų, apšvietimo ir kitos įrangos, o savininkai – išnuomoti savo įrangą.\nPlatformoje yra įrangos katalogas su filtrais ir komplektų pasiūlymais, rezervacijų kalendorius su automatiniu patvirtinimu, trys atsiėmimo būdai (paštomatas, visą parą veikianti spintelė arba gyvai), atsiliepimai ir atskiros nuomininko bei savininko paskyros.\nTai Programų sistemų inžinerijos kursinis projektas, kurį kūrėme dviese: nuo projekto plano, reikalavimų specifikacijos ir dizaino Figmoje iki veikiančios sistemos, jos testavimo ir vartotojo vadovo.",
+    bgColor: '#161616',
+    image: imgKadras,
+    cardImage: imgKadrasCard, // kortelei – vertikali ištrauka iš nuotraukos
+    bgImage: imgKadrasBg, // projekto puslapio fonui – nuotrauka be teksto
+    year: '2026',
+    kind: 'WEB PLATFORMA',
+    team: 'KOMANDINIS',
+    tools: 'PHP, MYSQL, JAVASCRIPT, FIGMA',
+    gallery: [],
+    en: {
+      desc: 'A photo and video equipment rental platform, built in a team of two.',
+      fullDesc: "KADRAS is an online rental platform for photo and video equipment. Photographers, videographers and creative industry students can rent cameras, lenses, lighting and other gear, while owners can list their own equipment for rent.\nThe platform includes an equipment catalog with filters and bundle suggestions, a reservation calendar with automatic confirmation, three pickup options (parcel locker, 24/7 locker or in person), reviews, and separate renter and owner accounts.\nIt is a Software Systems Engineering course project that we built as a team of two – from the project plan, requirements specification and Figma design to a working system, its testing and the user manual.",
+      kind: 'WEB PLATFORM',
+      team: 'TEAM',
+    },
+  },
+];
+
+const ALL_PROJECTS = [...PROJECTS, ...WEB_PROJECTS];
+
+// Kortelių stulpeliai: 4 projektai → 2×2 planšetėje, 4 eilutėje dideliame
+// ekrane; kitaip – po 3 eilutėje (kad neliktų vienos kortelės eilutėje)
+const colClass = list => (list.length % 4 === 0 ? 'col-sm-6 col-xl-3' : 'col-sm-6 col-lg-4');
+
 
 // ── PROJECT CARD ──────────────────────────────────────────────────────────────
 
 function ProjectCard({ project: base, hidden, onClick }) {
   const { lang, t } = useLang();
   const project = localizeProject(base, lang);
-  const [bgImg] = useState(project.image || null);
+  const [bgImg] = useState(project.cardImage || project.image || null);
   const open = () => !hidden && onClick(base);
 
   return (
@@ -189,7 +225,7 @@ function useMediaQuery(query) {
 
 const projectFromHash = () => {
   const m = window.location.hash.match(/^#projektas\/(.+)$/);
-  return m ? PROJECTS.find(p => p.id === m[1]) || null : null;
+  return m ? ALL_PROJECTS.find(p => p.id === m[1]) || null : null;
 };
 
 // ── MAIN ──────────────────────────────────────────────────────────────────────
@@ -552,23 +588,29 @@ export default function Portfolio() {
           <div className="container-fluid" style={{ paddingLeft: 48, paddingRight: 48 }}>
             <h2 className="sec-title reveal">{t.projectsTitle}</h2>
 
-            {/* Kortelės */}
-            {/* 4 projektai → 2×2 planšetėje, 4 eilutėje dideliame ekrane;
-                3 projektai → 3 eilutėje (kad neliktų vienos kortelės eilutėje) */}
-            <div className="row g-4">
-              {PROJECTS.map((p, i) => (
-                <div
-                  key={p.id}
-                  className={`${PROJECTS.length % 4 === 0 ? 'col-sm-6 col-xl-3' : 'col-sm-6 col-lg-4'} reveal`}
-                  style={{ transitionDelay: `${i * 0.1}s` }}
-                >
-                  <ProjectCard
-                    project={p}
-                    onClick={openProject}
-                  />
+            {/* Dvi skiltys: žaidimai ir web projektai (kortelės tokio pat dydžio) */}
+            {[
+              { key: 'games', title: t.gamesTitle, list: PROJECTS },
+              { key: 'web', title: t.webTitle, list: WEB_PROJECTS },
+            ].map((group, gi) => (
+              <div key={group.key} className={`proj-group${gi > 0 ? ' proj-group--next' : ''}`}>
+                <h3 className="sec-subtitle reveal">{group.title}</h3>
+                <div className="row g-4">
+                  {group.list.map((p, i) => (
+                    <div
+                      key={p.id}
+                      className={`${colClass(group.list)} reveal`}
+                      style={{ transitionDelay: `${i * 0.1}s` }}
+                    >
+                      <ProjectCard
+                        project={p}
+                        onClick={openProject}
+                      />
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
+              </div>
+            ))}
           </div>
         </section>
 

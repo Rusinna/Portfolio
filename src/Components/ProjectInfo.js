@@ -8,7 +8,8 @@ import { useLang } from '../i18n';
 //      savo eilutėje (pavadinimas kairėje, reikšmė dešinėje).
 // Plačiame ekrane (≥1200px) visi laukai – vienoje eilutėje (CSS).
 // Laukas nerodomas, jei projekto duomenyse jo nėra
-const MAIN = ['genre', 'year', 'levels', 'team'];
+// (kind – tipas, pvz. „WEB PLATFORMA“; naudojamas vietoj žanro ne žaidimams)
+const MAIN = ['kind', 'genre', 'year', 'levels', 'team'];
 const EXTRA = ['role', 'tools'];
 
 function Item({ label, value }) {

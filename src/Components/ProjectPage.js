@@ -53,6 +53,9 @@ export default function ProjectPage({ project, onBack }) {
             playsInline
             className="project-bg-video"
           />
+        ) : !project.video && (project.bgImage || project.image) && !isMobile ? (
+          // Projektas be video (pvz. web) – fone nuotrauka
+          <img src={project.bgImage || project.image} alt="" className="project-bg-video" />
         ) : (
           <div className="project-bg-fallback" style={{ background: project.bgColor || '#131026' }}></div>
         )}
@@ -96,17 +99,21 @@ export default function ProjectPage({ project, onBack }) {
           )}
         </div>
 
-        {/* Mobile Inline Video */}
-        {isMobile && project.video && (
+        {/* Mobile Inline Video (projektui be video – ekrano nuotrauka) */}
+        {isMobile && (project.video || project.image) && (
           <div className={`project-mobile-video-wrap ${entered ? 'anim-in' : ''}`}>
-            <video
-              src={project.video}
-              autoPlay
-              loop
-              muted
-              playsInline
-              className="project-mobile-video"
-            />
+            {project.video ? (
+              <video
+                src={project.video}
+                autoPlay
+                loop
+                muted
+                playsInline
+                className="project-mobile-video"
+              />
+            ) : (
+              <img src={project.image} alt={project.title} className="project-mobile-video" />
+            )}
           </div>
         )}
 

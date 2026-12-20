@@ -691,6 +691,32 @@ section {
   letter-spacing: .02em;
 }
 
+/* Projektų poskiltės („Žaidimai“, „Web projektai“): pavadinimas ir raudona
+   linija iki krašto – tokia pati kaip kitur (--red-line) */
+.sec-subtitle {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-family: var(--ff-mono);
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  font-weight: 400;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  line-height: 1;
+  margin: 0 0 28px;
+}
+
+.sec-subtitle::after {
+  content: '';
+  flex: 1;
+  border-top: var(--red-line);
+}
+
+.proj-group--next {
+  margin-top: clamp(48px, 6vw, 80px);
+}
+
 /* Reveal */
 .reveal {
   opacity: 0;
@@ -805,6 +831,7 @@ section {
   /* Tekstas virš piešinių – švelnus tamsus „halo“ aplink raides,
      kad tekstas visada gerai matytųsi */
   .content-bg-wrap .sec-title,
+  .content-bg-wrap .sec-subtitle,
   .content-bg-wrap .contact-title,
   .content-bg-wrap .about-text p,
   .content-bg-wrap .contact-desc,
