@@ -21,6 +21,9 @@ import KadrasCalendar from '../pictures/kadras/kalendorius.jpg';
 import KadrasOrder from '../pictures/kadras/uzsakymas.jpg';
 import KadrasOwner from '../pictures/kadras/savininkas.jpg';
 import KadrasBookings from '../pictures/kadras/rezervacijos.jpg';
+import KadrasBundles from '../pictures/kadras/komplektai.jpg';
+import KadrasRenter from '../pictures/kadras/nuomininkas.jpg';
+import KadrasNewItem from '../pictures/kadras/nauja_iranga.jpg';
 import { useLang, pick } from '../i18n';
 import ProjectInfo from './ProjectInfo';
 
@@ -58,10 +61,13 @@ const GALLERY_DATA = {
     sections: [
       { title: S('PAGRINDINIS', 'HOME'), photos: [KadrasHome], type: 'image' },
       { title: S('KATALOGAS', 'CATALOG'), photos: [KadrasCatalog], type: 'image' },
+      { title: S('KOMPLEKTAI', 'BUNDLES'), photos: [KadrasBundles], type: 'image' },
       { title: S('ĮRANGA', 'EQUIPMENT'), photos: [KadrasItem], type: 'image' },
       { title: S('KALENDORIUS', 'CALENDAR'), photos: [KadrasCalendar], type: 'image' },
       { title: S('UŽSAKYMAS', 'ORDER'), photos: [KadrasOrder], type: 'image' },
+      { title: S('NUOMININKAS', 'RENTER'), photos: [KadrasRenter], type: 'image' },
       { title: S('SAVININKAS', 'OWNER'), photos: [KadrasOwner], type: 'image' },
+      { title: S('NAUJA ĮRANGA', 'NEW ITEM'), photos: [KadrasNewItem], type: 'image' },
       { title: S('REZERVACIJOS', 'BOOKINGS'), photos: [KadrasBookings], type: 'image' },
     ]
   },

@@ -1412,6 +1412,15 @@ section {
   object-fit: cover;
 }
 
+/* Fono nuotrauka vietoj video (pvz. KADRAS): nespalvota, patamsinta ir
+   šiek tiek suliesta – nesimato mažesnės raiškos, o tamsiai mėlynas
+   sluoksnis (.project-bg-overlay) nuspalvina ją puslapio spalvomis.
+   scale – kad suliejimas neišryškintų kraštų */
+.project-bg-photo {
+  filter: grayscale(1) brightness(0.75) contrast(1.1) blur(3px);
+  transform: scale(1.05);
+}
+
 .project-bg-fallback {
   width: 100%;
   height: 100%;

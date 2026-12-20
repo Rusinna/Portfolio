@@ -55,7 +55,7 @@ export default function ProjectPage({ project, onBack }) {
           />
         ) : !project.video && (project.bgImage || project.image) && !isMobile ? (
           // Projektas be video (pvz. web) – fone nuotrauka
-          <img src={project.bgImage || project.image} alt="" className="project-bg-video" />
+          <img src={project.bgImage || project.image} alt="" className="project-bg-video project-bg-photo" />
         ) : (
           <div className="project-bg-fallback" style={{ background: project.bgColor || '#131026' }}></div>
         )}
