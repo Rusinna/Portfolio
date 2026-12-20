@@ -2486,6 +2486,12 @@ section {
     margin-bottom: -25px;
   }
 
+  /* Tekstinis pavadinimas (projektas be SVG, pvz. KADRAS): žemiau raudonos
+     linijos, mažesnis tarpas iki nuotraukos */
+  .is-mobile .project-title {
+    margin: 44px 0 0;
+  }
+
   .is-mobile .project-separator {
     margin-bottom: 20px;
   }
