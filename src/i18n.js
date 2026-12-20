@@ -37,9 +37,9 @@ export const STRINGS = {
 
     aboutTitle: 'Apie mane',
     about: [
-      'Esu Rusnė Stankevičiūtė – multimedijos ir kompiuterinio dizaino studentė Vilnius Tech universitete.',
+      'Esu Rusnė Stankevičiūtė – programuotoja, multimedijos ir kompiuterinio dizaino studentė VILNIUS TECH universitete. Programuoju žaidimus su Unity (C#), Android programėles su Kotlin ir Jetpack Compose, o web projektus – su React ir PHP.',
       'Domiuosi žaidimų kūrimo procesu nuo pirminės koncepcijos ir scenarijaus iki dvimatės ir trimatės aplinkos kūrimo bei žaidimo mechanikų.',
-      'Mano kūrybiniame kelyje yra tiek individualių, tiek komandinių projektų. Komandiniame darbe išmokau vertinti kiekvieno nario indėlį ir bendradarbiavimo svarbą, o savarankiški projektai padėjo atrasti savitą stilių – tamsų, minimalistinį ir futuristinį.',
+      'Mano kelyje yra tiek savarankiškų, tiek komandinių projektų. Komandiniame darbe išmokau vertinti kiekvieno nario indėlį ir bendradarbiavimo svarbą, o savarankiški projektai išmokė prisiimti atsakomybę už visą procesą – nuo idėjos iki veikiančio rezultato.',
     ],
 
     projectsTitle: 'Projektai',
@@ -49,7 +49,7 @@ export const STRINGS = {
     openProject: 'atidaryti projektą',
 
     contactTitle: 'Susisiekime',
-    contactDesc: 'Ieškau praktikos ir esu atvira darbo pasiūlymams žaidimų kūrimo srityje. Jei turite pasiūlymą – rašykite, atsakysiu.',
+    contactDesc: 'Esu programuotoja, besidominti žaidimų, mobiliųjų programėlių ir web kūrimu, ir ieškau praktikos ar darbo šiose srityse. Jei turite pasiūlymą – rašykite, atsakysiu.',
     email: 'EL.PAŠTAS',
 
     kind: 'Tipas',
@@ -79,9 +79,9 @@ export const STRINGS = {
 
     aboutTitle: 'About me',
     about: [
-      'I’m Rusnė Stankevičiūtė, a Multimedia and Computer Design student at VILNIUS TECH.',
+      'I’m Rusnė Stankevičiūtė, a programmer and Multimedia and Computer Design student at VILNIUS TECH. I build games with Unity (C#), Android apps with Kotlin and Jetpack Compose, and web projects with React and PHP.',
       'I’m interested in the whole game development process – from the initial concept and script to building 2D and 3D environments and game mechanics.',
-      'My creative path includes both solo and team projects. Teamwork taught me to value every member’s contribution and the importance of collaboration, while my solo projects helped me find my own style – dark, minimalist and futuristic.',
+      'My path includes both solo and team projects. Teamwork taught me to value every member’s contribution and the importance of collaboration, while solo projects taught me to take ownership of the whole process – from an idea to a working result.',
     ],
 
     projectsTitle: 'Projects',
@@ -91,7 +91,7 @@ export const STRINGS = {
     openProject: 'open project',
 
     contactTitle: 'Let’s connect',
-    contactDesc: 'I’m looking for an internship and I’m open to job opportunities in game development. If you have an offer, drop me a message – I’ll get back to you.',
+    contactDesc: 'I’m a programmer interested in game, mobile app and web development, looking for an internship or a job in these fields. If you have an offer, drop me a message – I’ll get back to you.',
     email: 'EMAIL',
 
     kind: 'Type',

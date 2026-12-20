@@ -1697,6 +1697,13 @@ section {
   color: rgba(255, 255, 255, 0.75);
 }
 
+/* Trumpi faktai: šriftą sumažina ProjectInfo.js, kad tilptų vienoje eilutėje */
+.project-info-main .project-info-label,
+.project-info-main .project-info-val {
+  font-size: var(--info-fs, 15px);
+  white-space: nowrap;
+}
+
 
 
 /* ── GALLERY STATS BETWEEN RED LINES ────────────────────────────────────── */

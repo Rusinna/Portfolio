@@ -163,8 +163,8 @@ const APP_PROJECTS = [
   {
     id: 'akimirka', cat: 'app',
     title: 'Akimirka',
-    desc: 'Android kameros ir nuotraukų redagavimo programėlė su veido atpažinimu.',
-    fullDesc: "„Akimirka“ – Android programėlė nuotraukoms fotografuoti ir redaguoti. Fotografuojama per CameraX: galima rinktis priekinę ar galinę kamerą ir laikmatį.\nML Kit atpažįsta veidus nuotraukoje, todėl ausys, nosis, akys, ūsai ar gėlių vainikas automatiškai uždedami ant veido, o veidą galima ir sulieti ar supikseliuoti. Redaktoriuje galima piešti pirštu, pridėti tekstą ar sveikinimą, rėmelį ir filtrą; veiksmus galima atšaukti ir grąžinti.\nNuotrauką galima pasukti, apversti, apkirpti pagal pasirinktą santykį ir koreguoti šviesumą, kontrastą bei sodrumą. Galima redaguoti ir nuotrauką iš telefono galerijos. Išsaugotos nuotraukos rodomos programėlės galerijoje, iš kurios jas galima atidaryti, redaguoti, ištrinti ar pasidalinti bet kurioje programėlėje. Programėlė veikia lietuvių ir anglų kalbomis.",
+    desc: 'Android programėlė akimirkai užfiksuoti, kūrybiškai pagražinti ir ja pasidalinti.',
+    fullDesc: "„Akimirka“ – Android programėlė, skirta užfiksuoti akimirką ir iš karto ją kūrybiškai pagražinti: linksmai asmenukei, sveikinimui ar įrašui socialiniuose tinkluose. Visas kelias nuo kadro iki pasidalinimo telpa vienoje programėlėje. Fotografuojama per CameraX: galima rinktis priekinę ar galinę kamerą ir laikmatį.\nML Kit atpažįsta veidus nuotraukoje, todėl ausys, nosis, akys, ūsai ar gėlių vainikas automatiškai uždedami ant veido, o veidą galima ir sulieti ar supikseliuoti. Redaktoriuje galima piešti pirštu, pridėti tekstą ar sveikinimą, rėmelį ir filtrą; veiksmus galima atšaukti ir grąžinti.\nNuotrauką galima pasukti, apversti, apkirpti pagal pasirinktą santykį ir koreguoti šviesumą, kontrastą bei sodrumą. Galima redaguoti ir nuotrauką iš telefono galerijos. Išsaugotos nuotraukos rodomos programėlės galerijoje, iš kurios jas galima atidaryti, redaguoti, ištrinti ar pasidalinti bet kurioje programėlėje. Programėlė veikia lietuvių ir anglų kalbomis.",
     bgColor: '#0e0c12',
     image: imgCamera,
     cardImage: imgCameraCard,
@@ -176,8 +176,8 @@ const APP_PROJECTS = [
     gallery: [],
     en: {
       title: 'Akimirka',
-      desc: 'An Android camera and photo editing app with face detection.',
-      fullDesc: "Akimirka (Lithuanian for “a moment”) is an Android app for taking and editing photos. Photos are taken with CameraX, with a front or back camera and a self-timer.\nML Kit detects faces in the photo, so ears, a nose, eyes, a mustache or a flower crown are placed on the face automatically, and a face can also be blurred or pixelated. The editor supports finger drawing, text and greetings, frames and filters, with undo and redo.\nA photo can be rotated, mirrored, cropped to a chosen aspect ratio, and its brightness, contrast and saturation adjusted. Photos from the phone’s gallery can be edited too. Saved photos appear in the app’s own gallery, where they can be opened, edited, deleted or shared to any app. The app is available in Lithuanian and English.",
+      desc: 'An Android app for capturing a moment, giving it a creative touch and sharing it.',
+      fullDesc: "Akimirka (Lithuanian for “a moment”) is an Android app for capturing a moment and instantly giving it a creative touch – for a fun selfie, a greeting or a social media post. The whole journey, from the shot to sharing it, happens in one app. Photos are taken with CameraX, with a front or back camera and a self-timer.\nML Kit detects faces in the photo, so ears, a nose, eyes, a mustache or a flower crown are placed on the face automatically, and a face can also be blurred or pixelated. The editor supports finger drawing, text and greetings, frames and filters, with undo and redo.\nA photo can be rotated, mirrored, cropped to a chosen aspect ratio, and its brightness, contrast and saturation adjusted. Photos from the phone’s gallery can be edited too. Saved photos appear in the app’s own gallery, where they can be opened, edited, deleted or shared to any app. The app is available in Lithuanian and English.",
       kind: 'ANDROID APP',
       team: 'SOLO',
       role: 'PROGRAMMING, DESIGN',
