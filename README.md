@@ -1,70 +1,39 @@
-# Getting Started with Create React App
+# Interactive portfolio website
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+My personal portfolio: games, web projects and Android apps, with project pages, videos and galleries. Designed in Figma and built with React.
 
-## Available Scripts
+**Live: [rusne-stankeviciute.vercel.app](https://rusne-stankeviciute.vercel.app)**
 
-In the project directory, you can run:
+![Portfolio](docs/pagrindinis.jpg)
 
-### `npm start`
+**React · JavaScript · WebGL · Canvas 2D · Bootstrap · CSS · Figma · Vercel**
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Features
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- **WebGL shader background** – an animated plasma effect written in GLSL that reacts to the mouse (`PlasmaCanvas`).
+- **Playable mini game** – a retro arcade shooter on a monitor in the hero section, drawn on Canvas 2D (`GameMonitor`).
+- **Projects** – games, web projects and Android apps, each with its own page: role, tools, description, video and an image gallery (`ProjectPage`, `GalleryPage`).
+- **Lithuanian and English** – the whole site can be switched between two languages (`i18n.js`).
+- **Responsive layout** – separate layouts for desktop, tablet and phone, designed in Figma first.
+- **Details** – scroll reveal animations, a scrolling skills strip (`MarqueeStrip`), loading screen.
 
-### `npm test`
+![Projects](docs/projektai.jpg)
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Running
 
-### `npm run build`
+You need [Node.js](https://nodejs.org). In the project folder:
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+npm install
+npm start
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+The site opens at http://localhost:3000. Production build: `npm run build`.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+The site is deployed on Vercel – every push to `main` updates the live version.
 
-### `npm run eject`
+---
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+**Lietuviškai.** Interaktyvi portfolio svetainė su mano žaidimais, web projektais ir Android programėlėmis. Sukurta Figma kompiuteriui ir telefonams, įgyvendinta su React: WebGL šešėliavimo (shader) fonas, žaidžiamas mini žaidimas, projektų puslapiai su vaizdo įrašais ir galerijomis, lietuvių ir anglų kalbos. Gyva versija – [rusne-stankeviciute.vercel.app](https://rusne-stankeviciute.vercel.app).
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Author: **Rusnė Stankevičiūtė**
